@@ -37,7 +37,7 @@
         <a class="btn" href="#flow">동작 흐름</a>
       </div>
 
-      <div class="stage">
+      <div class="stage well">
         <figure class="frame hero-shot" id="heroShot">
           <img src="assets/screens/dashboard.jpg" width="1920" height="1080" alt="Being Being 대시보드. 공정 흐름도, 설비 상태, 알람 현황, 트렌드, AI Chat이 한 화면에 있다." />
         </figure>
@@ -112,7 +112,7 @@
         <p>공장, 설비, 처리 상태로 걸러 봅니다. 줄마다 어떤 태그가 어떤 규칙에 걸렸는지 적혀 있습니다.</p>
       </div>
       </div>
-      <div class="reveal">
+      <div class="reveal well">
         <div class="frame panels">
           <figure role="tabpanel" id="p-alarms" aria-labelledby="t-alarms" class="on">
             <img src="assets/screens/alarms.jpg" width="1920" height="1080" loading="lazy" alt="알람 목록 화면" />
@@ -128,11 +128,14 @@
     </section>
 
     <section class="block" id="plant">
+      <div class="head reveal">
+        <h2>3D 설비 배치</h2>
+        <p>다섯 공장의 설비를 3D 장면에서 찾고, 알람이 난 위치를 공장별로 확인합니다.</p>
+      </div>
       <div class="scene reveal">
         <div class="scene-img"><img src="assets/screens/plant3d.jpg" width="1920" height="1080" loading="lazy" alt="다섯 공장의 설비가 놓인 3D 장면" /></div>
         <div class="scene-text">
-          <h2>3D 설비 배치</h2>
-          <p>다섯 공장의 설비를 3D 장면에서 찾고, 알람이 난 위치를 공장별로 확인합니다.</p>
+          <span>공장별 알람</span>
           <ul class="plants" aria-label="공장">
             <li>CDU</li><li>RFCC</li><li>HOU<b aria-label="알람 1건">1</b></li><li>RHDS<b aria-label="알람 1건">1</b></li><li>VRDS<b aria-label="알람 4건">4</b></li>
           </ul>
@@ -187,7 +190,7 @@
       <span>Being Being</span>
     </a>
     <p>SKALA × 울산 CLX 프로젝트 · URU42</p>
-    <p class="dim">화면에 보이는 설비, 태그, 알람은 합성(synthetic) 자료이며 실제 운영값이 아닙니다. 글꼴: Pretendard (SIL OFL 1.1).</p>
+    <p class="dim">화면에 보이는 설비, 태그, 알람은 합성(synthetic) 자료이며 실제 운영값이 아닙니다.<br />글꼴: Pretendard (SIL OFL 1.1).</p>
   </footer>
 
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
