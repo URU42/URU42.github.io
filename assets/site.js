@@ -64,6 +64,14 @@ function syncHero() {
   copy.classList.toggle('past', t >= 1)
 }
 
+// 흐름 구간: 넓은 화면에서는 스크롤한 만큼 카드가 왼쪽에서 한 장씩 들어와 네 장을 채운다
+const ftrack = $('.ftrack'), fpin = $('.fpin'), cards = $$('.steps .card'), wide = matchMedia('(min-width: 1101px)')
+function syncFlow() {
+  const on = wide.matches
+  const q = on ? clamp01((parseFloat(getComputedStyle(fpin).top) - ftrack.getBoundingClientRect().top) / (ftrack.offsetHeight - fpin.offsetHeight)) : 1
+  cards.forEach((c, i) => c.style.setProperty('--c', on ? ease(clamp01((q - .05 - i * .22) / .2)).toFixed(3) : '1'))
+}
+
 // 스크롤: 3D 장면은 천천히 물러난다
 const bar = $(".top"), scene = $('.scene-img img')
 let queued = false
@@ -72,7 +80,7 @@ function frame() {
   bar.classList.toggle('scrolled', scrollY > 24)
   syncTab()
   if (calm) return
-  syncHero()
+  syncHero(); syncFlow()
   const vh = innerHeight
   const s = scene.parentElement.getBoundingClientRect()
   scene.style.setProperty('--zoom', Math.min(1, Math.max(0, (vh - s.top) / (vh + s.height))).toFixed(3))
