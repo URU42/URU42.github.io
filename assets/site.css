@@ -262,6 +262,13 @@ h2 { font-size: clamp(30px, 3.200vw, 50px); line-height: 1.200; font-weight: 700
 .hero h1, .lead, .actions { animation: rise 1s var(--ease) backwards }
 .lead { animation-delay: .12s } .actions { animation-delay: .22s }
 
+/* 제품의 실제 화면(표본 데이터). 넓은 화면에서 site.js 가 불러와 캡처 자리에 올린다. 1548px 폭으로 그린 뒤 틀 폭에 맞춰 줄인다 */
+.panels-live { position: absolute; left: 0; top: 0; width: 1548px; border: 0; background: var(--bg); transform-origin: 0 0; transform: scale(var(--k, 1)); opacity: 0; transition: opacity .6s var(--ease) }
+.panels.live .panels-live { opacity: 1 }
+.panels.live figure { visibility: hidden }
+.panels.live { border-bottom: 1px solid rgb(255 255 255 / .18); border-radius: var(--r); -webkit-mask-image: none; mask-image: none }
+.live-note { display: none; margin-top: 12px; color: var(--ink-3); font-size: 14px }
+.has-live .live-note { display: block }
 /* 넓은 화면: 탭을 캡처 오른쪽에 세로로 세우고 선으로 잇는다. 스크롤한 만큼 선이 차오른다(--tp) */
 @media (min-width: 1101px) {
   .sgrid { display: grid; grid-template-columns: minmax(0, 1fr) 176px; gap: 44px; align-items: center }

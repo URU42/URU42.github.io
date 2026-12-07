@@ -1,4 +1,4 @@
-// 랜딩용 대시보드 데모 빌드 설정. 제품 프런트엔드 폴더에서 실행한다(vue·tailwind 등을 그쪽 node_modules 에서 찾는다).
+// 랜딩용 제품 화면 데모 빌드 설정. 제품 프런트엔드 폴더에서 실행한다(vue·tailwind 등을 그쪽 node_modules 에서 찾는다).
 // 이 저장소에는 node_modules 가 없어서 플러그인을 제품 폴더에서 직접 불러온다.
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { readFileSync } from 'node:fs'
@@ -15,13 +15,16 @@ async function fromApp(name) {
   return mod.default ?? mod
 }
 
-// 서버 데이터를 받던 제품 모듈을 표본 모듈로 바꿔 끼운다.
+// 서버 데이터를 받던 제품 모듈을 표본 모듈로 바꿔 끼운다. 모듈마다 고른 이유는 README.md 에 있다.
 const SWAPS = {
+  'src/api/http.js': 'mocks/http.js',
   'src/stores/ae-alarm-snapshots.js': 'mocks/ae-alarm-snapshots.js',
   'src/stores/live-alarms.js': 'mocks/live-alarms.js',
   'src/workspace/store.js': 'mocks/store.js',
   'src/workspace/team-handlings.js': 'mocks/team-handlings.js',
   'src/api/sensor-data.js': 'mocks/sensor-data.js',
+  'src/api/history.js': 'mocks/history.js',
+  'src/workspace/AnalysisTools.vue': 'mocks/AnalysisTools.js',
 }
 function swap() {
   const map = new Map(Object.entries(SWAPS).map(([from, to]) => [resolve(app, from), resolve(here, to)]))

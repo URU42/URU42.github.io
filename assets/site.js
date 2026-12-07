@@ -38,10 +38,24 @@ function pick(tab, focus) {
     panel.hidden = !on; panel.classList.toggle('on', on)
   })
   if (focus) tab.focus()
+  showLive(tab)
   const [title, text] = captions[tab.id.slice(2)]
   caption.classList.add('swap')
   setTimeout(() => { $('h3', caption).textContent = title; $('p', caption).textContent = text; caption.classList.remove('swap') }, calm ? 0 : 200)
 }
+// 넓은 화면에서는 캡처 대신 제품의 실제 화면(assets/dashboard-demo, 표본 데이터)을 틀 안에 띄우고, 탭이 바뀌면 그 화면으로 바꾼다.
+const panels = $('.panels'), panelsLive = $('.panels-live'), LIVE = { alarms: '#/alarms', equipment: '#/equip', trend: '#/trend' }
+function fitPanelsLive() { const k = panels.clientWidth / 1548; panelsLive.style.setProperty('--k', k.toFixed(4)); panelsLive.style.height = Math.ceil(panels.clientHeight / k) + 'px' }
+// 뒤로 가기 기록이 쌓이지 않게 replace 로 해시만 바꾼다(같은 문서 안 이동이라 다시 불러오지 않는다)
+function showLive(tab) { if (panelsLive.hasAttribute('src')) panelsLive.contentWindow.location.replace(new URL('assets/dashboard-demo/' + LIVE[tab.id.slice(2)], location.href)) }
+function loadPanelsLive() {
+  if (!wide.matches || panelsLive.hasAttribute('src')) return
+  panelsLive.addEventListener('load', () => setTimeout(() => { fitPanelsLive(); panels.classList.add('live'); $('#screens').classList.add('has-live') }, 900), { once: true })
+  fitPanelsLive()
+  panelsLive.src = 'assets/dashboard-demo/' + LIVE[tabs.find(t => t.getAttribute('aria-selected') === 'true').id.slice(2)]
+}
+new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) loadPanelsLive() }), { rootMargin: '100% 0px' }).observe($('#screens'))
+
 // 탭은 스크롤 위치가 정한다. 누르면 그 탭 위치로 스크롤해서 같은 길로 바뀐다.
 const tabAct = acts.find(a => a.el.id === 'screens'), tabPin = $('.pin')
 const tabRoom = () => tabAct.track.offsetHeight - tabPin.offsetHeight, tabTop = () => parseFloat(getComputedStyle(tabPin).top)
@@ -160,6 +174,6 @@ function frame() {
   scene.style.setProperty('--zoom', clamp01((vh - s.top) / (vh + s.height)).toFixed(3))
 }
 addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(frame) } }, { passive: true })
-addEventListener('resize', () => { if (!calm) measureHero(); fitHeroLive(); frame() })
+addEventListener('resize', () => { if (!calm) measureHero(); fitHeroLive(); fitPanelsLive(); frame() })
 if (!calm) measureHero()
 frame()
