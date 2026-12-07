@@ -50,6 +50,20 @@ tabs.forEach((t, i) => {
   })
 })
 
+// 첫 화면 스크롤 연출: 글자는 위로 사라지고, 뒤의 대시보드 창이 올라오며 선명해지고, 이어서 수치 카드가 나타난다
+const hero = $('.hero'), copy = $('.hero-copy'), heroBg = $('.hero-bg')
+const clamp01 = v => Math.min(1, Math.max(0, v)), ease = v => v * v * (3 - 2 * v)
+let lift = 0
+if (!calm) { document.documentElement.classList.add('motion'); copy.append($('.facts')) }
+// 창이 올라갈 거리: 처음 위치(소개 문장 위쪽)에서 상단 메뉴 바로 아래까지
+function measureHero() { lift = heroBg.parentElement.offsetTop - parseFloat(getComputedStyle(copy).getPropertyValue('--dock')) }
+function syncHero() {
+  const p = clamp01(-hero.getBoundingClientRect().top / (hero.offsetHeight - innerHeight))
+  const t = ease(clamp01(p / .4)), e = ease(clamp01((p - .06) / .5)), f = ease(clamp01((p - .66) / .22))
+  copy.style.setProperty('--t', t.toFixed(3)); copy.style.setProperty('--e', e.toFixed(3)); copy.style.setProperty('--f', f.toFixed(3)); copy.style.setProperty('--rise', (e * lift).toFixed(1))
+  copy.classList.toggle('past', t >= 1)
+}
+
 // 스크롤: 3D 장면은 천천히 물러난다
 const bar = $(".top"), scene = $('.scene-img img')
 let queued = false
@@ -58,10 +72,12 @@ function frame() {
   bar.classList.toggle('scrolled', scrollY > 24)
   syncTab()
   if (calm) return
+  syncHero()
   const vh = innerHeight
   const s = scene.parentElement.getBoundingClientRect()
   scene.style.setProperty('--zoom', Math.min(1, Math.max(0, (vh - s.top) / (vh + s.height))).toFixed(3))
 }
 addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(frame) } }, { passive: true })
-addEventListener('resize', frame)
+addEventListener('resize', () => { if (!calm) measureHero(); frame() })
+if (!calm) measureHero()
 frame()
