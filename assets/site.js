@@ -50,16 +50,15 @@ tabs.forEach((t, i) => {
   })
 })
 
-// 스크롤: 첫 화면 캡처는 눕혀 있다가 일어서고, 3D 장면은 천천히 물러난다
-const bar = $(".top"), shot = $('#heroShot'), scene = $('.scene-img img')
+// 스크롤: 3D 장면은 천천히 물러난다
+const bar = $(".top"), scene = $('.scene-img img')
 let queued = false
 function frame() {
   queued = false
   bar.classList.toggle('scrolled', scrollY > 24)
   syncTab()
   if (calm) return
-  const vh = innerHeight, r = shot.getBoundingClientRect()
-  shot.style.setProperty('--tilt', Math.min(1, Math.max(0, (r.top - vh * .12) / (vh * .7))).toFixed(3))
+  const vh = innerHeight
   const s = scene.parentElement.getBoundingClientRect()
   scene.style.setProperty('--zoom', Math.min(1, Math.max(0, (vh - s.top) / (vh + s.height))).toFixed(3))
 }
