@@ -133,6 +133,8 @@ function syncActs() {
 // 붙여 둔 구간은 맨 앞이 아직 안 보이는 지점이라, 메뉴와 버튼은 내용이 다 보이는 지점으로 보낸다
 document.addEventListener('click', e => {
   const link = e.target.closest('a[href^="#"]')
+  // #top 은 화면에 고정된 상단 메뉴라서 브라우저가 스크롤하지 않는다. 직접 맨 위로 보낸다.
+  if (link?.getAttribute('href') === '#top') { e.preventDefault(); return scrollTo(0, 0) }
   const a = link && staged() && acts.find(x => x.el.id && '#' + x.el.id === link.getAttribute('href'))
   if (a) { e.preventDefault(); scrollTo(0, actY(a, 0) + 2) }
 })
