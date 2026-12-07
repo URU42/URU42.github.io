@@ -100,19 +100,22 @@
     </section>
 
     <section class="block" id="screens">
-      <div class="head reveal">
-        <h2>실제 화면</h2>
-      </div>
-      <div class="tabs reveal" role="tablist" aria-label="화면 고르기">
+      <div class="wide">
+        <div class="shead reveal">
+          <div>
+            <h2>실제 화면</h2>
+      <div class="tabs" role="tablist" aria-label="화면 고르기">
         <button role="tab" id="t-alarms" aria-controls="p-alarms" aria-selected="true"><svg class="ic"><use href="#i-alert" /></svg>알람 목록</button>
         <button role="tab" id="t-equipment" aria-controls="p-equipment" aria-selected="false" tabindex="-1"><svg class="ic"><use href="#i-building" /></svg>설비 현황</button>
         <button role="tab" id="t-trend" aria-controls="p-trend" aria-selected="false" tabindex="-1"><svg class="ic"><use href="#i-chart" /></svg>트렌드</button>
       </div>
-      <div class="caption reveal" id="caption" aria-live="polite">
+          </div>
+      <div class="caption" id="caption" aria-live="polite">
         <h3>우선순위 순으로 정리된 알람</h3>
         <p>공장, 설비, 처리 상태로 걸러 봅니다. 줄마다 어떤 태그가 어떤 규칙에 걸렸는지 적혀 있습니다.</p>
       </div>
-      <div class="viewer reveal">
+        </div>
+        <div class="reveal">
         <div class="frame panels">
           <figure role="tabpanel" id="p-alarms" aria-labelledby="t-alarms" class="on">
             <img src="assets/screens/alarms.jpg" width="1920" height="1080" loading="lazy" alt="알람 목록 화면" />
@@ -123,6 +126,7 @@
           <figure role="tabpanel" id="p-trend" aria-labelledby="t-trend" hidden>
             <img src="assets/screens/trend.jpg" width="1920" height="1080" loading="lazy" alt="트렌드 화면" />
           </figure>
+        </div>
         </div>
       </div>
     </section>
