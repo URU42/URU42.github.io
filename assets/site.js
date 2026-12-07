@@ -53,12 +53,15 @@ function goTab(i) {
 function syncTab() {
   const p = staged() ? actState(tabAct).inner : clamp01((tabTop() - tabAct.track.getBoundingClientRect().top) / tabRoom())
   const i = Math.floor(Math.min(.999, p) * tabs.length)
+  // 세로 탭의 선: 첫 탭 가운데에서 0, 마지막 탭 가운데에서 1
+  tabs[0].parentElement.style.setProperty('--tp', clamp01((p * tabs.length - .5) / (tabs.length - 1)).toFixed(3))
+  tabs.forEach((t, n) => t.classList.toggle('done', n < i))
   if (i !== shown) { shown = i; pick(tabs[i], tabs.includes(document.activeElement)) }
 }
 tabs.forEach((t, i) => {
   t.addEventListener('click', () => goTab(i))
   t.addEventListener('keydown', e => {
-    const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]
+    const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key]
     if (d) { e.preventDefault(); const n = (i + d + tabs.length) % tabs.length; tabs[n].focus(); goTab(n) }
   })
 })

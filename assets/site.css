@@ -143,8 +143,8 @@ h2 { font-size: clamp(30px, 3.200vw, 50px); line-height: 1.200; font-weight: 700
 .track { height: 300vh }
 .pin { position: sticky; top: 96px }
 .pin .panels { max-height: max(260px, 100vh - 330px) }
-.shead { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 0 32px; margin-bottom: 32px }
-.shead .caption { grid-column: 1 / -1 }
+.shead { margin-bottom: 32px }
+.sgrid .tabs { margin-bottom: 20px }
 .panels { aspect-ratio: 1548 / 760 }
 .panels img { width: calc(100% * 1920 / 1548); max-width: none; margin: calc(-100% * 72 / 1548) 0 0 calc(-100% * 16 / 1548) }
 .panels figure { position: absolute; inset: 0; opacity: 0; transform: scale(1.012); transition: opacity .45s var(--ease), transform .6s var(--ease); display: block }
@@ -221,6 +221,21 @@ h2 { font-size: clamp(30px, 3.200vw, 50px); line-height: 1.200; font-weight: 700
 .hero h1, .lead, .actions { animation: rise 1s var(--ease) backwards }
 .lead { animation-delay: .12s } .actions { animation-delay: .22s }
 
+/* 넓은 화면: 탭을 캡처 오른쪽에 세로로 세우고 선으로 잇는다. 스크롤한 만큼 선이 차오른다(--tp) */
+@media (min-width: 1101px) {
+  .sgrid { display: grid; grid-template-columns: minmax(0, 1fr) 176px; gap: 44px; align-items: center }
+  .sgrid .tabs { order: 2; position: relative; flex-direction: column; align-items: stretch; width: auto; margin: 0; padding: 0; gap: 0; border: 0; border-radius: 0; background: none; box-shadow: none; overflow: visible }
+  .sgrid .tabs::before, .sgrid .tabs::after { content: ''; position: absolute; left: 9px; top: 44px; width: 2px; border-radius: 2px }
+  .sgrid .tabs::before { bottom: 44px; background: rgb(255 255 255 / .13) }
+  .sgrid .tabs::after { height: calc((100% - 88px) * var(--tp, 0)); background: var(--accent-hi) }
+  .sgrid .tabs button { position: relative; height: 88px; padding: 0 0 0 38px; border-radius: 12px; justify-content: flex-start; font-size: 16.500px; color: var(--ink-3) }
+  .sgrid .tabs button:hover { background: none; color: #fff }
+  .sgrid .tabs button::before { content: ''; position: absolute; z-index: 1; left: 2px; top: 50%; width: 16px; height: 16px; margin-top: -8px; box-sizing: border-box; border: 2px solid rgb(255 255 255 / .28); border-radius: 50%; background: var(--bg); transition: background .25s, border-color .25s, box-shadow .25s }
+  .sgrid .tabs button.done { color: var(--ink-2) }
+  .sgrid .tabs button.done::before { border-color: var(--accent-hi) }
+  .sgrid .tabs button[aria-selected=true] { background: none; box-shadow: none; color: #fff; font-size: 18px }
+  .sgrid .tabs button[aria-selected=true]::before { border-color: var(--accent-hi); background: var(--accent-hi); box-shadow: 0 0 0 5px rgb(74 132 245 / .2) }
+}
 @media (max-width: 1100px) {
   .steps { grid-template-columns: repeat(2, 1fr) }
   .steps .card:not(:last-child)::after { display: none }
@@ -252,7 +267,7 @@ h2 { font-size: clamp(30px, 3.200vw, 50px); line-height: 1.200; font-weight: 700
   .head { margin-bottom: 30px } .head p { font-size: 16px }
   .steps { grid-template-columns: 1fr }
   .viz { height: 160px } .viz-spark svg { height: 104px } .viz-spark .mark { top: calc(12px + 104px * 40 / 110 - 5px) }
-  .shead { grid-template-columns: 1fr; margin-bottom: 24px } .tabs { margin-top: 18px } .caption { min-height: 112px; margin-top: 20px }
+  .shead { margin-bottom: 24px } .caption { min-height: 112px; margin-top: 20px }
   .arch::before { left: 50%; right: auto; top: 10%; bottom: 10%; border-top: 0; border-left: 1px dashed rgb(255 255 255 / .2) }
   .close { margin-top: 96px; padding: 0 18px } .close .box { padding: 52px 18px; border-radius: 20px }
   .tabs button { height: 44px; padding: 0 14px }
