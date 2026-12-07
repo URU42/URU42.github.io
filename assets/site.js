@@ -51,7 +51,7 @@ tabs.forEach((t, i) => {
 })
 
 // 첫 화면 스크롤 연출: 글자는 위로 사라지고, 뒤의 대시보드 창이 올라오며 선명해지고, 이어서 수치 카드가 나타난다
-const hero = $('.hero'), copy = $('.hero-copy'), heroBg = $('.hero-bg')
+const hero = $('.hero'), copy = $('.hero-copy'), heroBg = $('.hero-bg'), wide = matchMedia('(min-width: 1101px)')
 const clamp01 = v => Math.min(1, Math.max(0, v)), ease = v => v * v * (3 - 2 * v)
 let lift = 0
 if (!calm) { document.documentElement.classList.add('motion'); copy.append($('.facts')) }
@@ -59,17 +59,22 @@ if (!calm) { document.documentElement.classList.add('motion'); copy.append($('.f
 function measureHero() { lift = heroBg.parentElement.offsetTop - parseFloat(getComputedStyle(copy).getPropertyValue('--dock')) }
 function syncHero() {
   const p = clamp01(-hero.getBoundingClientRect().top / (hero.offsetHeight - innerHeight))
-  const t = ease(clamp01(p / .4)), e = ease(clamp01((p - .06) / .5)), f = ease(clamp01((p - .66) / .22))
+  const t = ease(clamp01(p / .37)), e = ease(clamp01((p - .055) / .46)), f = ease(clamp01((p - .6) / .2))
+  // 넓은 화면에서는 끝에서 제자리에서 옅어지고, 이어서 흐름 구간의 글자가 같은 자리에 나타난다
+  copy.style.setProperty('--o', wide.matches ? (1 - ease(clamp01((p - .9) / .1))).toFixed(3) : '1')
   copy.style.setProperty('--t', t.toFixed(3)); copy.style.setProperty('--e', e.toFixed(3)); copy.style.setProperty('--f', f.toFixed(3)); copy.style.setProperty('--rise', (e * lift).toFixed(1))
   copy.classList.toggle('past', t >= 1)
 }
 
 // 흐름 구간: 넓은 화면에서는 스크롤한 만큼 카드가 왼쪽에서 한 장씩 들어와 네 장을 채운다
-const ftrack = $('.ftrack'), fpin = $('.fpin'), cards = $$('.steps .card'), wide = matchMedia('(min-width: 1101px)')
+const ftrack = $('.ftrack'), fpin = $('.fpin'), cards = $$('.steps .card')
 function syncFlow() {
   const on = wide.matches
   const q = on ? clamp01((parseFloat(getComputedStyle(fpin).top) - ftrack.getBoundingClientRect().top) / (ftrack.offsetHeight - fpin.offsetHeight)) : 1
-  cards.forEach((c, i) => c.style.setProperty('--c', on ? ease(clamp01((q - .05 - i * .22) / .2)).toFixed(3) : '1'))
+  const raw = (parseFloat(getComputedStyle(fpin).top) - ftrack.getBoundingClientRect().top) / (ftrack.offsetHeight - fpin.offsetHeight)
+  ftrack.parentElement.classList.toggle('live', !on || raw >= 0)
+  $('.head', fpin).style.setProperty('--h', on ? ease(clamp01(q / .07)).toFixed(3) : '1')
+  cards.forEach((c, i) => c.style.setProperty('--c', on ? ease(clamp01((q - .1 - i * .21) / .19)).toFixed(3) : '1'))
 }
 
 // 스크롤: 3D 장면은 천천히 물러난다
