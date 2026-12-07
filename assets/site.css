@@ -163,9 +163,34 @@ h2 { font-size: clamp(30px, 3.200vw, 50px); line-height: 1.200; font-weight: 700
 .scene-text { position: absolute; z-index: 2; left: 28px; bottom: 28px; display: flex; align-items: center; gap: 14px; padding: 10px 12px 10px 20px; border: 1px solid rgb(255 255 255 / .10); border-radius: 999px; background: rgb(28 28 30 / .72); -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); box-shadow: inset 0 1px 0 rgb(255 255 255 / .13), var(--shadow); font-size: 14.500px; font-weight: 500; color: var(--ink-2) }
 
 
-.plants { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 0 }
-.plants li { height: 34px; padding: 0 13px; display: inline-flex; align-items: center; border: 1px solid rgb(255 255 255 / .10); border-radius: 999px; background: rgb(255 255 255 / .08); box-shadow: inset 0 1px 0 rgb(255 255 255 / .13); font-size: 14px; font-weight: 600; gap: 7px }
-.plants b { display: grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: rgb(255 93 93 / .18); color: #ff8f8f; font-size: 12px; font-weight: 600 }
+.plants { display: flex; flex-wrap: wrap; gap: 6px }
+.plants button { height: 34px; padding: 0 14px; border: 1px solid rgb(255 255 255 / .10); border-radius: 999px; background: rgb(255 255 255 / .08); box-shadow: inset 0 1px 0 rgb(255 255 255 / .13); color: var(--ink); font: 600 14px/1 inherit; font-family: inherit; cursor: pointer; transition: background .2s, border-color .2s }
+.plants button:hover:enabled { background: rgb(255 255 255 / .16) }
+.plants button:disabled { cursor: default }
+.scene.live .plants button[aria-pressed=true] { border-color: transparent; background: var(--accent); color: #fff }
+/* 실제 3D 장면(넓은 화면에서 site.js 가 불러온다). 다 불러오면 캡처 위로 나타난다 */
+.p3-stage, .p3-labels { position: absolute; inset: 0 }
+.p3-stage { opacity: 0; transition: opacity .8s var(--ease); cursor: grab; user-select: none; -webkit-user-select: none }
+.p3-stage:active { cursor: grabbing }
+.p3-stage canvas { display: block; width: 100%; height: 100% }
+.scene.live .p3-stage { opacity: 1 }
+.scene.live .scene-img img { visibility: hidden }
+.p3-labels { z-index: 1; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity .8s var(--ease); user-select: none; -webkit-user-select: none }
+.scene.live .p3-labels { opacity: 1 }
+.p3-plant-label { position: absolute; left: 0; top: 0; height: 28px; padding: 0 12px; border: 1px solid rgb(255 255 255 / .14); border-radius: 999px; background: rgb(40 40 44 / .72); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); color: var(--ink); font: 600 13px/1 inherit; font-family: inherit; white-space: nowrap; pointer-events: auto; cursor: pointer }
+.p3-plant-label:hover, .p3-plant-label.active { border-color: var(--accent-ink); color: var(--accent-ink) }
+.p3-label { position: absolute; left: 0; top: 0; display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border: 1px solid rgb(255 255 255 / .10); border-radius: 7px; background: rgb(28 28 30 / .8); color: var(--ink); font-size: 12px; line-height: 1.3; white-space: nowrap; pointer-events: auto }
+.p3-label[hidden] { display: none }
+.p3-label b { font-weight: 600 }
+.p3-label .dot { width: 6px; height: 6px; border-radius: 50%; background: #38bdf8 }
+.p3-label.static .dot, .p3-label.terminal .dot { background: var(--ink-3) }
+.p3-label.static b, .p3-label.terminal b { font-weight: 500 }
+.p3-label.far { font-size: 11px }
+.p3-label.hover, .p3-label.selected { border-color: var(--accent-ink) }
+.p3-status { position: absolute; z-index: 2; right: 24px; bottom: 34px; padding: 6px 12px; border-radius: 999px; background: rgb(28 28 30 / .72); color: var(--ink-2); font-size: 13px }
+.p3-status:empty { display: none }
+.p3-hint { display: none }
+.scene-live .p3-hint { display: inline }
 
 /* 구성 */
 .arch { position: relative; display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; gap: 34px }

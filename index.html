@@ -148,15 +148,18 @@
       <div class="apin">
       <div class="head reveal">
         <h2>3D 설비 배치</h2>
-        <p>다섯 공장의 설비를 3D 장면에서 찾고, 알람이 난 위치를 공장별로 확인합니다.</p>
+        <p>다섯 공장의 설비를 3D 장면에서 찾고, 알람이 난 위치를 공장별로 확인합니다. <span class="p3-hint">아래는 제품의 실제 3D 장면입니다. 끌어서 돌려 보고, 플랜트를 눌러 들어가 보세요.</span></p>
       </div>
       <div class="scene reveal">
         <div class="scene-img"><img src="assets/screens/plant3d.jpg" width="1920" height="1080" loading="lazy" alt="다섯 공장의 설비가 놓인 3D 장면" /></div>
+        <div class="p3-stage" role="img" aria-label="3D 설비 장면. 끌어서 돌려 볼 수 있습니다."></div>
+        <div class="p3-labels"></div>
+        <p class="p3-status" aria-live="polite"></p>
         <div class="scene-text">
-          <span>공장별 알람</span>
-          <ul class="plants" aria-label="공장">
-            <li>CDU</li><li>RFCC</li><li>HOU<b aria-label="알람 1건">1</b></li><li>RHDS<b aria-label="알람 1건">1</b></li><li>VRDS<b aria-label="알람 4건">4</b></li>
-          </ul>
+          <span>플랜트</span>
+          <div class="plants" role="group" aria-label="플랜트 고르기">
+            <button type="button" data-plant="" aria-pressed="true" disabled>전체</button><button type="button" data-plant="CDU" aria-pressed="false" disabled>CDU</button><button type="button" data-plant="RFCC" aria-pressed="false" disabled>RFCC</button><button type="button" data-plant="HOU" aria-pressed="false" disabled>HOU</button><button type="button" data-plant="RHDS" aria-pressed="false" disabled>RHDS</button><button type="button" data-plant="VRDS" aria-pressed="false" disabled>VRDS</button>
+          </div>
         </div>
       </div>
       </div>

@@ -103,6 +103,30 @@ document.addEventListener('click', e => {
   if (a) { e.preventDefault(); scrollTo(0, actY(a, 0) + 2) }
 })
 
+// 3D 설비 장면: 넓은 화면에서 구간이 가까워지면 제품의 실제 장면(assets/plant3d)을 불러와 캡처 위에 올린다.
+// 좁은 화면이거나 WebGL 을 못 쓰면 캡처가 그대로 남는다.
+const p3box = $('#plant .scene'), p3status = $('.p3-status'), plantButtons = $$('.plants button')
+let p3 = null, p3asked = false
+async function loadPlant3d() {
+  if (p3asked || !wide.matches) return
+  p3asked = true
+  p3status.textContent = '3D 장면을 불러오는 중'
+  try {
+    const { mountPlant } = await import('./plant3d/plant3d.js') // 이 파일(assets/site.js) 기준 경로
+    let busy = false
+    p3 = mountPlant({
+      stage: $('.p3-stage'), labels: $('.p3-labels'),
+      // 모형을 다 받으면(받기 시작한 뒤 0 이 되면) 캡처 위로 보여 준다
+      onLoading: n => { if (n) busy = true; else if (busy) { p3status.textContent = ''; p3box.classList.add('live'); $('#plant').classList.add('scene-live') } },
+      onShow: id => plantButtons.forEach(b => b.setAttribute('aria-pressed', b.dataset.plant === id)),
+    })
+    plantButtons.forEach(b => { b.disabled = false; b.addEventListener('click', () => p3.show(b.dataset.plant)) })
+  } catch (err) { p3status.textContent = ''; console.warn('3D 장면을 시작하지 못해 캡처를 그대로 둡니다.', err) }
+}
+// 구간이 한 화면 앞까지 오면 불러오기 시작하고, 화면에 없을 때는 그리기를 멈춘다
+new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) loadPlant3d() }), { rootMargin: '100% 0px' }).observe($('#plant'))
+new IntersectionObserver(es => es.forEach(e => { if (p3) e.isIntersecting ? p3.resume() : p3.pause() })).observe(p3box)
+
 const bar = $('.top'), scene = $('.scene-img img')
 let queued = false
 function frame() {
