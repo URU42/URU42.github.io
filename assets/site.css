@@ -237,7 +237,9 @@ h2 { font-size: clamp(30px, 3.200vw, 50px); line-height: 1.200; font-weight: 700
   /* 시스템 구성: Frontend → 연결 → Backend → 연결 → AI → 안내 순서로 왼쪽에서 하나씩(--c), 연결선은 진행한 만큼(--line) */
   .motion .arch > *, .motion #stack .note.reveal { opacity: var(--c, 0); transform: translateX(calc((1 - var(--c, 0)) * -70px)); transition: none }
   .motion .arch::before { transform: scaleX(var(--line, 0)); transform-origin: 0 50% }
-  .motion .close { --len: 200vh; margin: -100svh auto 0 }
+  .motion .close { --len: 400vh; margin: -100svh auto 0 }
+  /* 맺음: 상자 → 제목 → 문장 → 버튼 순서로 아래에서 하나씩(--c) */
+  .motion .close .box.reveal, .motion .close .box > * { opacity: var(--c, 0); transform: translateY(calc((1 - var(--c, 0)) * 26px)); transition: none }
   .motion .apin .panels { max-height: max(260px, 100svh - 370px) }
   .motion .apin .scene-img { max-height: calc(100svh - 320px) }
   .motion .steps .card.reveal { opacity: var(--c, 0); transform: translateX(calc((1 - var(--c, 0)) * -110px)); transition: border-color .25s }

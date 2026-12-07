@@ -84,6 +84,7 @@ function syncHero() {
 // 구간마다 보이는 정도(--v)를 정하고, 메뉴에 지금 구간을 표시한다. 흐름 구간은 카드를 왼쪽에서 한 장씩(--c) 채운다.
 const links = $$('.island a'), cards = $$('.steps .card')
 const arch = $('.arch'), parts = [...arch.children, $('#stack .note')] // Frontend, 연결, Backend, 연결, AI, 안내
+const closing = [$('.close .box'), ...$('.close .box').children] // 상자, 제목, 문장, 버튼
 function syncActs() {
   const on = staged()
   let now = null
@@ -93,12 +94,13 @@ function syncActs() {
     a.pin.style.setProperty('--v', s.v.toFixed(3)); a.el.classList.toggle('live', s.v > .4)
     if (s.v > .4) now = a
     if (a.el.id === 'flow') cards.forEach((c, i) => c.style.setProperty('--c', ease(clamp01((s.inner - i * .24) / .2)).toFixed(3)))
+    if (a.el.classList.contains('close')) closing.forEach((el, i) => el.style.setProperty('--c', ease(clamp01((s.inner - i * .2) / .2)).toFixed(3)))
     if (a.el.id === 'stack') {
       parts.forEach((el, i) => el.style.setProperty('--c', ease(clamp01((s.inner - i * .15) / .14)).toFixed(3)))
       arch.style.setProperty('--line', clamp01((s.inner - .1) / .5).toFixed(3))
     }
   }
-  if (!on) { [...cards, ...parts].forEach(c => c.style.setProperty('--c', '1')); arch.style.setProperty('--line', '1'); now = [...acts].reverse().find(a => a.el.getBoundingClientRect().top < innerHeight * .45) }
+  if (!on) { [...cards, ...parts, ...closing].forEach(c => c.style.setProperty('--c', '1')); arch.style.setProperty('--line', '1'); now = [...acts].reverse().find(a => a.el.getBoundingClientRect().top < innerHeight * .45) }
   links.forEach(l => l.classList.toggle('current', !!now && l.getAttribute('href') === '#' + now.el.id))
 }
 // 붙여 둔 구간은 맨 앞이 아직 안 보이는 지점이라, 메뉴와 버튼은 내용이 다 보이는 지점으로 보낸다
