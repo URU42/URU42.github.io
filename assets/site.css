@@ -54,7 +54,7 @@ ol, ul { list-style: none }
 /* 첫 화면은 글자만 화면 가득. 대시보드는 스크롤해야 나온다 */
 .hero { padding: 0 28px; text-align: center }
 /* 글자 뒤에 대시보드 창을 살짝 띄워 둔다. 흐리고 어둡게 해서 글자가 먼저 읽힌다 */
-.hero-bg { position: absolute; z-index: -1; left: 50%; top: 112px; bottom: 0; width: min(var(--w), 100vw - 56px); transform: translateX(-50%); overflow: hidden; border: 1px solid rgb(255 255 255 / .16); border-bottom: 0; border-radius: var(--r) var(--r) 0 0; background: var(--bg); box-shadow: inset 0 1px 0 rgb(255 255 255 / .12), 0 -30px 90px -20px rgb(0 0 0 / .95); -webkit-mask-image: linear-gradient(#000 58%, transparent 96%); mask-image: linear-gradient(#000 58%, transparent 96%); animation: float-in 1.200s var(--ease) .1s backwards }
+.hero-bg { position: absolute; z-index: -1; left: 50%; top: 200px; bottom: 0; width: min(var(--w), 100vw - 56px); transform: translateX(-50%); overflow: hidden; border: 1px solid rgb(255 255 255 / .16); border-bottom: 0; border-radius: var(--r) var(--r) 0 0; background: var(--bg); box-shadow: inset 0 1px 0 rgb(255 255 255 / .12), 0 -30px 90px -20px rgb(0 0 0 / .95); -webkit-mask-image: linear-gradient(#000 58%, transparent 96%); mask-image: linear-gradient(#000 58%, transparent 96%); animation: float-in 1.200s var(--ease) .1s backwards }
 .hero-bg img { width: calc(100% * 1920 / 1548); max-width: none; margin: calc(-100% * 72 / 1548) 0 0 calc(-100% * 16 / 1548); filter: blur(2.500px); opacity: .62 }
 .hero-bg::after { content: ''; position: absolute; inset: 0; background: radial-gradient(48% 42% at 50% 46%, rgb(28 28 30 / .9), rgb(28 28 30 / .55) 62%, rgb(28 28 30 / .2)) }
 @keyframes float-in { from { opacity: 0; transform: translate(-50%, 36px) scale(.985) } }
@@ -204,7 +204,7 @@ h2 { font-size: clamp(30px, 3.200vw, 50px); line-height: 1.200; font-weight: 700
   .brand { font-size: 19px } .brand img { width: 41px; height: 26px }
   .btn { min-height: 44px }
   .hero { padding: 0 18px } .hero-copy { padding: 72px 0 }
-  .hero-bg { top: 84px; width: calc(100vw - 28px); border-radius: 16px 16px 0 0 }
+  .hero-bg { top: 150px; width: calc(100vw - 28px); border-radius: 16px 16px 0 0 }
   .hero-bg img { width: auto; height: 108%; margin: 0; transform: translate(-1.200%, -6.700%) }
   .lead { margin-top: 18px }
   .actions { margin-top: 28px; flex-wrap: wrap; align-self: stretch }
