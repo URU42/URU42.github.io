@@ -72,8 +72,8 @@ function measureHero() { lift = heroBg.parentElement.offsetTop - parseFloat(getC
 function syncHero() {
   const p = clamp01(-hero.getBoundingClientRect().top / (hero.offsetHeight - innerHeight))
   const t = ease(clamp01(p / .37)), e = ease(clamp01((p - .055) / .46)), f = ease(clamp01((p - .6) / .2))
-  const o = staged() ? 1 - ease(clamp01((p - .9) / .1)) : 1
-  for (const [k, v] of [['--t', t], ['--e', e], ['--f', f], ['--o', o]]) copy.style.setProperty(k, v.toFixed(3))
+  const o = staged() ? 1 - ease(clamp01((p - .9) / .1)) : 1, d = ease(clamp01((p - .42) / .14))
+  for (const [k, v] of [['--t', t], ['--e', e], ['--f', f], ['--o', o], ['--d', d]]) copy.style.setProperty(k, v.toFixed(3))
   copy.style.setProperty('--rise', (e * lift).toFixed(1))
   copy.classList.toggle('past', t >= 1)
 }

@@ -65,12 +65,16 @@ ol, ul { list-style: none }
 .motion .hero-copy { position: sticky; top: 0; height: 100svh; min-height: 0 }
 .motion .hero h1, .motion .lead, .motion .actions { transform: translateY(calc(var(--t, 0) * -150px)); opacity: calc(1 - var(--t, 0)) }
 .motion .hero-copy.past .actions { visibility: hidden }
+/* 대시보드가 올라와 선명해지면 그 위에 제목과 설명이 나타난다(--d) */
+.hero-head { display: none }
+.motion .hero-head { display: block; position: absolute; z-index: 1; left: 50%; top: 112px; width: min(var(--w), 100vw - 56px); transform: translate(-50%, calc((1 - var(--d, 0)) * 18px)); opacity: calc(var(--d, 0) * var(--o, 1)); text-align: left; pointer-events: none }
+.hero-head p { max-width: 760px; margin-top: 14px; color: #c4c7ce; font-size: 17.500px; text-wrap: pretty }
 .motion .hero-bg { opacity: var(--o, 1); height: calc(100svh - var(--dock)); transform: translateX(-50%) translateY(calc(var(--rise, 0) * -1px)); -webkit-mask-image: linear-gradient(#000 calc(190px + var(--e, 0) * 52vh), transparent calc(430px + var(--e, 0) * 62vh)); mask-image: linear-gradient(#000 calc(190px + var(--e, 0) * 52vh), transparent calc(430px + var(--e, 0) * 62vh)) }
 .motion .hero-bg img { filter: blur(calc((1 - var(--e, 0)) * 2.500px)); opacity: calc(.62 + var(--e, 0) * .38) }
 .motion .hero-bg::after { opacity: calc(1 - var(--e, 0)) }
 .motion .hero-copy .facts { position: absolute; left: 50%; bottom: 44px; margin: 0; transform: translate(-50%, calc((1 - var(--f, 0)) * 56px)); opacity: calc(var(--f, 0) * var(--o, 1)); background: rgb(38 38 40 / .9); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur) }
 .motion .stage { display: none }
-.hero-copy { --dock: 96px; position: relative; isolation: isolate; overflow: clip; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 84px 0 }
+.hero-copy { --dock: 252px; position: relative; isolation: isolate; overflow: clip; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 84px 0 }
 .hero h1 { font-size: clamp(32px, 5.400vw, 96px); line-height: 1.140; font-weight: 650; letter-spacing: -.035em; text-wrap: balance; color: #f6f7f9 }
 .hero h1 em { font-style: normal; color: #5b92f8 }
 .lead { max-width: 700px; margin: 0 auto; padding-top: 22px; color: #cdd0d6; font-size: clamp(16px, 1.250vw, 22px); line-height: 1.700; text-wrap: pretty }
@@ -232,7 +236,7 @@ h2 { font-size: clamp(30px, 3.200vw, 50px); line-height: 1.200; font-weight: 700
   .btn { min-height: 44px }
   .hero { padding: 0 18px } .hero-copy { padding: 72px 0 }
   .hero-bg { width: 100%; height: 520px; border-radius: 16px 16px 0 0 }
-  .hero-copy { --dock: 80px } .motion .hero-copy .facts { bottom: 20px; width: 100% }
+  .hero-copy { --dock: 232px } .motion .hero-head { top: 84px; width: 100% } .hero-head p { margin-top: 10px; font-size: 15.500px } .motion .hero-copy .facts { bottom: 20px; width: 100% }
   .hero-bg img { width: auto; height: 108%; margin: 0; transform: translate(-1.200%, -6.700%) }
   .hero-sub { margin-top: 20px } .lead { padding: 18px 8px 0 }
   .actions { margin-top: 28px; flex-wrap: wrap; align-self: stretch }
