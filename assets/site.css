@@ -42,7 +42,7 @@ ol, ul { list-style: none }
 .island a.current { background: rgb(255 255 255 / .13); color: #fff; box-shadow: inset 0 1px 0 rgb(255 255 255 / .10) }
 .island .ic { width: 16px; height: 16px }
 
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 54px; padding: 0 28px; border: 1px solid rgb(255 255 255 / .24); border-radius: 999px; background: rgb(255 255 255 / .05); color: var(--ink); font-size: 16.500px; font-weight: 600; box-shadow: var(--hi); transition: background .2s, transform .2s var(--ease), border-color .2s }
+.btn { white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 54px; padding: 0 28px; border: 1px solid rgb(255 255 255 / .24); border-radius: 999px; background: rgb(255 255 255 / .05); color: var(--ink); font-size: 16.500px; font-weight: 600; box-shadow: var(--hi); transition: background .2s, transform .2s var(--ease), border-color .2s }
 .btn:hover { background: rgb(255 255 255 / .14); border-color: var(--line-2) }
 .btn:active { transform: scale(.97) }
 .btn.primary { border-color: transparent; background: var(--accent); color: #fff; box-shadow: inset 0 1px 0 rgb(255 255 255 / .18) }
@@ -197,11 +197,11 @@ h2 { font-size: clamp(30px, 3.200vw, 50px); line-height: 1.200; font-weight: 700
   .hero { padding: 116px 18px 0 }
   .lead { margin-top: 18px }
   .actions { margin-top: 28px; flex-wrap: wrap }
-  .actions .btn { flex: 1 1 150px }
+  .actions .btn { flex: 1 1 140px; padding: 0 14px; font-size: 16px }
   .stage { margin-top: 48px }
   /* 좁은 화면에서는 캡처의 왼쪽 위를 크게 잘라 보여 준다 */
-  .hero-shot { aspect-ratio: 700 / 500; border-radius: 16px 16px 0 0; transform: none; -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent) }
-  .hero-shot img { width: calc(100% * 1920 / 700); max-width: none; margin: calc(-100% * 150 / 700) 0 0 calc(-100% * 142 / 700) }
+  .hero-shot { aspect-ratio: 630 / 470; border-radius: 16px 16px 0 0; transform: none; -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent) }
+  .hero-shot img { width: calc(100% * 1920 / 630); max-width: none; margin: calc(-100% * 150 / 630) 0 0 calc(-100% * 142 / 630) }
   .panels { aspect-ratio: 4 / 3; border-radius: 16px 16px 0 0 }
   .panels img { width: calc(100% * 1920 / 900); margin: calc(-100% * 72 / 900) 0 0 calc(-100% * 16 / 900) }
   .facts { margin-top: 16px; padding: 18px 6px 12px; border-radius: 18px }
