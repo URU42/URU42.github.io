@@ -184,7 +184,7 @@ h2 { font-size: clamp(30px, 3.200vw, 50px); line-height: 1.200; font-weight: 700
 .note .ic { width: 16px; height: 16px }
 
 .close { max-width: calc(var(--w) + 56px); margin: 96px auto 0; padding: 0 28px }
-.close > div { padding: 68px 24px; border: 1px solid var(--line); border-radius: 28px; background: linear-gradient(180deg, #2b2b2e, #232325); box-shadow: inset 0 1px 0 rgb(255 255 255 / .12), 0 30px 60px -40px rgb(0 0 0 / .9); text-align: center }
+.close .box { padding: 68px 24px; border: 1px solid var(--line); border-radius: 28px; background: linear-gradient(180deg, #2b2b2e, #232325); box-shadow: inset 0 1px 0 rgb(255 255 255 / .12), 0 30px 60px -40px rgb(0 0 0 / .9); text-align: center }
 .close .actions { margin-top: 0 }
 .close h2 { font-size: clamp(30px, 3.200vw, 50px) }
 .close .btn { height: 54px; padding: 0 28px }
@@ -198,12 +198,16 @@ h2 { font-size: clamp(30px, 3.200vw, 50px); line-height: 1.200; font-weight: 700
 /* 흐름 카드는 왼쪽에서 들어온다. 넓은 화면에서는 구간을 붙여 두고 스크롤한 만큼 한 장씩(--c) 채운다 */
 .steps .reveal { transform: translateX(-44px) }
 @media (min-width: 1101px) {
-  /* 첫 화면이 끝나는 바로 그 스크롤 위치에서 이 구간이 붙도록 위로 당겨 둔다. 그래서 화면이 밀려 올라가지 않고 제자리에서 바뀐다 */
-  .motion #flow { margin-top: calc(-100svh - 124px + max(104px, 50svh - 310px)); pointer-events: none }
-  .motion #flow.live { pointer-events: auto }
-  .motion #flow .head.reveal { opacity: var(--h, 0); transform: none; transition: none }
-  .motion .ftrack { height: 560vh }
-  .motion .fpin { position: sticky; top: max(104px, 50svh - 310px) }
+  /* 구간(act)마다 긴 스크롤 길(atrack) 안에 화면 높이의 내용(apin)을 붙여 둔다. 다음 구간을 화면 높이만큼 위로 겹쳐서,
+     앞 구간이 끝나는 바로 그 스크롤 위치에서 다음 구간이 붙는다. 그래서 화면이 밀려 올라가지 않고 제자리에서 옅어지고 나타난다(--v). */
+  .motion .act { margin-top: -100svh; padding-top: 0; pointer-events: none }
+  .motion .act.live { pointer-events: auto }
+  .motion .atrack { height: var(--len, 280vh) }
+  .motion .apin { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-top: 72px; opacity: var(--v, 0) }
+  .motion #flow { --len: 640vh } .motion #screens { --len: 580vh }
+  .motion .close { --len: 200vh; margin: -100svh auto 0 }
+  .motion .apin .panels { max-height: max(260px, 100svh - 370px) }
+  .motion .apin .scene-img { max-height: calc(100svh - 320px) }
   .motion .steps .card.reveal { opacity: var(--c, 0); transform: translateX(calc((1 - var(--c, 0)) * -110px)); transition: border-color .25s }
 }
 .steps .reveal:nth-child(2) { transition-delay: .08s } .steps .reveal:nth-child(3) { transition-delay: .16s } .steps .reveal:nth-child(4) { transition-delay: .24s }
@@ -246,7 +250,7 @@ h2 { font-size: clamp(30px, 3.200vw, 50px); line-height: 1.200; font-weight: 700
   .viz { height: 160px } .viz-spark svg { height: 104px } .viz-spark .mark { top: calc(12px + 104px * 40 / 110 - 5px) }
   .shead { grid-template-columns: 1fr; margin-bottom: 24px } .tabs { margin-top: 18px } .caption { min-height: 112px; margin-top: 20px }
   .arch::before { left: 50%; right: auto; top: 10%; bottom: 10%; border-top: 0; border-left: 1px dashed rgb(255 255 255 / .2) }
-  .close { margin-top: 96px; padding: 0 18px } .close > div { padding: 52px 18px; border-radius: 20px }
+  .close { margin-top: 96px; padding: 0 18px } .close .box { padding: 52px 18px; border-radius: 20px }
   .tabs button { height: 44px; padding: 0 14px }
   .scene { border-radius: 18px }
   .scene-img { aspect-ratio: 3 / 4 }
