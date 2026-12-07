@@ -100,22 +100,19 @@
     </section>
 
     <section class="block" id="screens">
-      <div class="wide">
-        <div class="shead reveal">
-          <div>
+      <div class="shead reveal">
             <h2>실제 화면</h2>
       <div class="tabs" role="tablist" aria-label="화면 고르기">
         <button role="tab" id="t-alarms" aria-controls="p-alarms" aria-selected="true"><svg class="ic"><use href="#i-alert" /></svg>알람 목록</button>
         <button role="tab" id="t-equipment" aria-controls="p-equipment" aria-selected="false" tabindex="-1"><svg class="ic"><use href="#i-building" /></svg>설비 현황</button>
         <button role="tab" id="t-trend" aria-controls="p-trend" aria-selected="false" tabindex="-1"><svg class="ic"><use href="#i-chart" /></svg>트렌드</button>
       </div>
-          </div>
       <div class="caption" id="caption" aria-live="polite">
         <h3>우선순위 순으로 정리된 알람</h3>
         <p>공장, 설비, 처리 상태로 걸러 봅니다. 줄마다 어떤 태그가 어떤 규칙에 걸렸는지 적혀 있습니다.</p>
       </div>
-        </div>
-        <div class="reveal">
+      </div>
+      <div class="reveal">
         <div class="frame panels">
           <figure role="tabpanel" id="p-alarms" aria-labelledby="t-alarms" class="on">
             <img src="assets/screens/alarms.jpg" width="1920" height="1080" loading="lazy" alt="알람 목록 화면" />
@@ -126,7 +123,6 @@
           <figure role="tabpanel" id="p-trend" aria-labelledby="t-trend" hidden>
             <img src="assets/screens/trend.jpg" width="1920" height="1080" loading="lazy" alt="트렌드 화면" />
           </figure>
-        </div>
         </div>
       </div>
     </section>
@@ -175,10 +171,12 @@
     </section>
     <section class="close reveal" aria-label="맺음">
       <div>
-        <img src="assets/brand-symbol.png" alt="" width="75" height="48" />
         <h2>알람에서 보고서까지, 한 화면에서</h2>
         <p>감지, 확인, 분석, 보고가 한 제품 안에서 이어집니다.</p>
-        <a class="btn primary" href="#screens">화면 다시 보기<svg class="ic"><use href="#i-arrow" /></svg></a>
+        <div class="actions">
+          <a class="btn primary" href="#screens">화면 다시 보기<svg class="ic"><use href="#i-arrow" /></svg></a>
+          <a class="btn" href="#top">처음으로</a>
+        </div>
       </div>
     </section>
   </main>

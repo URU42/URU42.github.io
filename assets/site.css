@@ -9,7 +9,7 @@
   --hi: inset 0 1px 0 rgb(255 255 255 / .09);
   --shadow: 0 22px 46px -24px rgb(0 0 0 / .8);
   --blur: blur(26px) saturate(165%);
-  --r: 20px; --w: 1360px;
+  --r: 20px; --w: 1440px;
   --ease: cubic-bezier(.22, 1, .36, 1);
 }
 * { box-sizing: border-box }
@@ -31,7 +31,7 @@ ol, ul { list-style: none }
 /* 상단: 로고와 버튼은 맨바탕, 메뉴만 떠 있는 유리 섬 */
 .top { position: fixed; inset: 0 0 auto; z-index: 50; height: 72px; padding: 12px 28px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; pointer-events: none }
 .top > * { pointer-events: auto }
-.top::before { content: ''; position: absolute; inset: 0; z-index: -1; border-bottom: 1px solid rgb(255 255 255 / .07); background: rgb(28 28 30 / .78); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); opacity: 0; transition: opacity .3s; pointer-events: none }
+.top::before { content: ''; position: absolute; inset: 0; z-index: -1; border-bottom: 1px solid rgb(255 255 255 / .07); background: var(--bg); opacity: 0; transition: opacity .3s; pointer-events: none }
 .top.scrolled::before { opacity: 1 }
 .top > .btn { justify-self: end }
 .brand { display: inline-flex; align-items: center; gap: 9px; font-size: 21px; font-weight: 600; letter-spacing: -.035em; justify-self: start; color: #f4f5f7 }
@@ -53,15 +53,15 @@ ol, ul { list-style: none }
 .btn.small:hover .ic { transform: none }
 
 /* 첫 화면 */
-.hero { padding: 120px 28px 0; text-align: center }
-.hero h1 { font-size: clamp(31px, 4.800vw, 72px); line-height: 1.140; font-weight: 700; letter-spacing: -.035em; text-wrap: balance; color: #f6f7f9 }
+.hero { padding: 112px 28px 0; text-align: center }
+.hero h1 { font-size: clamp(31px, 4.600vw, 70px); line-height: 1.180; font-weight: 650; letter-spacing: -.035em; text-wrap: balance; color: #f6f7f9 }
 .hero h1 em { font-style: normal; color: #5b92f8 }
-.lead { max-width: 620px; margin: 26px auto 0; color: #c3c6cd; font-size: clamp(16px, 1.150vw, 19px); line-height: 1.700; text-wrap: pretty }
+.lead { max-width: 620px; margin: 26px auto 0; color: #cdd0d6; font-size: clamp(16px, 1.150vw, 19px); line-height: 1.700; text-wrap: pretty }
 .actions { display: flex; justify-content: center; gap: 12px; margin-top: 36px }
-.stage { position: relative; max-width: 1548px; margin: 52px auto 0; perspective: 2200px }
-.frame { position: relative; overflow: hidden; border: 1px solid rgb(255 255 255 / .16); border-bottom: 0; border-radius: var(--r) var(--r) 0 0; background: var(--bg); box-shadow: inset 0 1px 0 rgb(255 255 255 / .10), 0 -24px 80px -30px rgb(0 0 0 / .9); -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent) }
+.stage { position: relative; max-width: var(--w); margin: 44px auto 0; perspective: 2200px }
+.frame { position: relative; overflow: hidden; border: 1px solid rgb(255 255 255 / .16); border-bottom: 0; border-radius: var(--r) var(--r) 0 0; background: var(--bg); box-shadow: inset 0 1px 0 rgb(255 255 255 / .12), 0 -30px 90px -20px rgb(0 0 0 / .95); -webkit-mask-image: linear-gradient(#000 72%, transparent); mask-image: linear-gradient(#000 72%, transparent) }
 .frame img { width: 100% }
-.hero-shot { aspect-ratio: 1548 / 900; transform-origin: 50% 0; transform: scale(calc(1 - var(--tilt, 0) * .03)); will-change: transform }
+.hero-shot { aspect-ratio: 1548 / 860; transform-origin: 50% 0; transform: scale(calc(1 - var(--tilt, 0) * .03)); will-change: transform }
 .facts { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, 1fr); width: min(760px, 100%); margin: -40px auto 0; padding: 22px 12px 14px; border: 1px solid var(--line); border-radius: 24px; background: #262628; box-shadow: var(--hi), 0 24px 50px -24px rgb(0 0 0 / .9) }
 .facts div + div { border-left: 1px solid var(--line) }
 .facts dt { color: var(--ink-3); font-size: 14px; font-weight: 500 }
@@ -83,7 +83,7 @@ h2 { font-size: clamp(30px, 3.200vw, 50px); line-height: 1.200; font-weight: 700
 .steps .card:not(:last-child)::after { content: ''; position: absolute; z-index: 2; top: 92px; right: -24px; width: 28px; height: 28px; border: 1px solid var(--line-2); border-radius: 50%; background: #2c2c2f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d5d8de' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / 13px no-repeat; box-shadow: 0 4px 12px rgb(0 0 0 / .4) }
 .steps h3 { display: flex; align-items: center; gap: 9px; margin: 22px 10px 8px; font-size: 22px; font-weight: 650; letter-spacing: -.02em }
 .steps h3 .ic { color: var(--accent-ink) }
-.steps p { margin: 0 10px; color: #c4c7ce; font-size: 16px; line-height: 1.650 }
+.steps p { margin: 0 10px; color: #c8cbd2; font-size: 16px; line-height: 1.650 }
 .viz { position: relative; height: 184px; padding: 14px; border-radius: 13px; background: var(--well); overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: 8px; font-size: 13.500px }
 .viz-spark { padding: 12px 0 0; justify-content: flex-start }
 .viz-spark svg { width: 100%; height: 126px }
@@ -111,21 +111,21 @@ h2 { font-size: clamp(30px, 3.200vw, 50px); line-height: 1.200; font-weight: 700
 .ask .ic { width: 15px; height: 15px }
 
 /* 화면 소개 */
-.tabs { display: flex; width: fit-content; max-width: 100%; margin: 26px 0 0; padding: 5px; gap: 2px; border: 1px solid var(--line); border-radius: 999px; background: rgb(40 40 44 / .55); box-shadow: inset 0 1px 0 rgb(255 255 255 / .13); overflow-x: auto; scrollbar-width: none }
+.tabs { display: flex; width: fit-content; max-width: 100%; margin: 24px 0 0; padding: 5px; gap: 2px; border: 1px solid var(--line); border-radius: 999px; background: rgb(40 40 44 / .55); box-shadow: inset 0 1px 0 rgb(255 255 255 / .13); overflow-x: auto; scrollbar-width: none }
 .tabs button { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 18px; border: 0; border-radius: 999px; background: none; color: var(--ink-2); font: 500 15px/1 inherit; font-family: inherit; white-space: nowrap; cursor: pointer; transition: background .2s, color .2s }
 .tabs button:hover { color: #fff; background: rgb(255 255 255 / .07) }
 .tabs button[aria-selected=true] { background: rgb(255 255 255 / .13); color: #fff; font-weight: 600; box-shadow: inset 0 1px 0 rgb(255 255 255 / .10) }
 .tabs .ic { width: 16px; height: 16px }
-.wide { width: min(1548px, 100vw - 80px); margin-left: 50%; transform: translateX(-50%) }
-.shead { display: grid; grid-template-columns: auto minmax(0, 520px); justify-content: space-between; align-items: end; gap: 40px; margin-bottom: 40px }
-.panels { aspect-ratio: 1548 / 900 }
+
+.shead { margin-bottom: 36px }
+.panels { aspect-ratio: 1548 / 760 }
 .hero-shot img, .panels img { width: calc(100% * 1920 / 1548); max-width: none; margin: calc(-100% * 72 / 1548) 0 0 calc(-100% * 16 / 1548) }
 .panels figure { position: absolute; inset: 0; opacity: 0; transform: scale(1.012); transition: opacity .45s var(--ease), transform .6s var(--ease); display: block }
 .panels figure[hidden] { display: block; visibility: hidden; transition: opacity .45s var(--ease), transform .6s var(--ease), visibility 0s .45s }
 .panels figure.on { opacity: 1; transform: none }
-.caption { min-height: 96px; padding-left: 24px; border-left: 2px solid var(--accent); transition: opacity .25s }
+.caption { max-width: 640px; min-height: 84px; margin-top: 26px; transition: opacity .25s }
 .caption.swap { opacity: 0 }
-.caption h3 { font-size: 26px; font-weight: 650; letter-spacing: -.02em }
+.caption h3 { font-size: 24px; font-weight: 650; letter-spacing: -.02em }
 .caption p { margin-top: 8px; color: #c4c7ce; font-size: 16.500px; text-wrap: pretty }
 
 /* 3D: 캡처에서 장면 부분만 잘라 크게 보여 준다 */
@@ -133,8 +133,8 @@ h2 { font-size: clamp(30px, 3.200vw, 50px); line-height: 1.200; font-weight: 700
 .scene-img { aspect-ratio: 1560 / 880; overflow: hidden }
 .scene-img img { width: calc(100% * 1920 / 1500); max-width: none; margin: calc(-100% * 205 / 1500) 0 0 calc(-100% * 60 / 1500); transform: scale(calc(1.060 - var(--zoom, 0) * .06)); transform-origin: 40% 60%; will-change: transform }
 .scene::after { content: ''; position: absolute; inset: 0; background: radial-gradient(120% 100% at 50% 45%, transparent 55%, rgb(0 0 0 / .45)), linear-gradient(0deg, rgb(28 28 30 / .55), transparent 26%); pointer-events: none }
-.scene-text { position: absolute; z-index: 2; left: 32px; bottom: 32px; width: min(520px, 100% - 64px); padding: 26px 28px 28px; border: 1px solid rgb(255 255 255 / .10); border-radius: 22px; background: rgb(28 28 30 / .74); -webkit-backdrop-filter: blur(28px); backdrop-filter: blur(28px); box-shadow: inset 0 1px 0 rgb(255 255 255 / .12), var(--shadow) }
-.scene-text h2 { font-size: clamp(26px, 2.300vw, 34px) }
+.scene-text { position: absolute; z-index: 2; left: 32px; bottom: 32px; width: min(540px, 100% - 64px); padding: 30px 32px 32px; border: 1px solid rgb(255 255 255 / .10); border-radius: 22px; background: rgb(28 28 30 / .74); -webkit-backdrop-filter: blur(28px); backdrop-filter: blur(28px); box-shadow: inset 0 1px 0 rgb(255 255 255 / .12), var(--shadow) }
+.scene-text h2 { font-size: clamp(28px, 2.600vw, 40px) }
 .scene-text p { margin-top: 12px; color: #d6d9df; font-size: 16.500px; line-height: 1.600 }
 .plants { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px }
 .plants li { height: 34px; padding: 0 13px; display: inline-flex; align-items: center; border: 1px solid rgb(255 255 255 / .10); border-radius: 999px; background: rgb(255 255 255 / .08); box-shadow: inset 0 1px 0 rgb(255 255 255 / .13); font-size: 14px; font-weight: 600; gap: 7px }
@@ -145,29 +145,29 @@ h2 { font-size: clamp(30px, 3.200vw, 50px); line-height: 1.200; font-weight: 700
 .arch::before { content: ''; position: absolute; left: 20%; right: 20%; top: 50%; border-top: 1px solid rgb(255 255 255 / .2) }
 .arch > * { position: relative }
 .node { background: linear-gradient(180deg, #2a2a2d, #252527) }
-.node.hub { border-color: rgb(59 130 246 / .55); background: linear-gradient(180deg, #262d3d, #232733); box-shadow: inset 0 1px 0 rgb(141 180 255 / .28), 0 20px 44px -24px rgb(0 0 0 / .8) }
+.node.hub { border-color: rgb(59 130 246 / .55); background: linear-gradient(180deg, #2c2c30, #262628); box-shadow: inset 0 1px 0 rgb(141 180 255 / .28), 0 20px 44px -24px rgb(0 0 0 / .8) }
 .node { height: 100%; padding: 28px 28px 30px }
 .node-ic { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: rgb(59 130 246 / .2); color: var(--accent-ink); box-shadow: inset 0 1px 0 rgb(255 255 255 / .08) }
 .node-ic .ic { width: 21px; height: 21px }
 .node h3 { margin-top: 22px; font-size: 23px; font-weight: 650; letter-spacing: -.02em }
 .node ul { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px }
 .node li { padding: 3px 11px; border: 1px solid rgb(255 255 255 / .2); border-radius: 999px; color: var(--ink); font-size: 14px; font-weight: 500 }
-.node p { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); color: #c4c7ce; font-size: 16px }
+.node p { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); color: #c8cbd2; font-size: 16px }
 .link { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--line-2); border-radius: 50%; background: #2c2c2f; color: var(--ink-2) }
 .link .ic { width: 16px; height: 16px }
 .link::after { content: attr(data-via); position: absolute; top: -30px; left: 50%; transform: translateX(-50%); padding: 2px 8px; border-radius: 999px; background: var(--bg); color: var(--ink-2); font-size: 13px; font-weight: 500; white-space: nowrap }
-.note { display: flex; align-items: center; gap: 12px; width: fit-content; max-width: 100%; margin: 26px auto 0; padding: 10px 20px 10px 10px; border: 1px solid rgb(255 255 255 / .24); border-radius: 999px; background: rgb(255 255 255 / .05); color: var(--ink); font-size: 15px }
-.note i { display: grid; place-items: center; flex: none; width: 32px; height: 32px; border-radius: 50%; background: rgb(59 130 246 / .2); color: var(--accent-ink) }
+.note { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 28px auto 0; color: #c8cbd2; font-size: 15.500px }
+.note i { display: grid; place-items: center; flex: none; color: var(--accent-ink) }
 .note .ic { width: 16px; height: 16px }
 
-.close { max-width: calc(var(--w) + 56px); margin: 112px auto 0; padding: 0 28px }
-.close > div { padding: 80px 24px; border: 1px solid var(--line); border-radius: 28px; background: #232325; box-shadow: var(--hi); text-align: center }
-.close img { width: 75px; height: 48px; margin: 0 auto 22px }
-.close h2 { font-size: clamp(30px, 3.600vw, 56px) }
+.close { max-width: calc(var(--w) + 56px); margin: 96px auto 0; padding: 0 28px }
+.close > div { padding: 68px 24px; border: 1px solid var(--line); border-radius: 28px; background: linear-gradient(180deg, #2b2b2e, #232325); box-shadow: inset 0 1px 0 rgb(255 255 255 / .12), 0 30px 60px -40px rgb(0 0 0 / .9); text-align: center }
+.close .actions { margin-top: 0 }
+.close h2 { font-size: clamp(30px, 3.200vw, 50px) }
 .close .btn { height: 54px; padding: 0 28px }
 .close p { margin: 14px auto 32px; max-width: 520px; color: var(--ink-2); font-size: 17px }
 .foot { max-width: var(--w); margin: 96px auto 0; padding: 36px 0 56px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px 24px; color: var(--ink-2); font-size: 14.500px }
-.foot .dim { grid-column: 1 / -1; color: #a9adb5; font-size: 14px }
+.foot .dim { grid-column: 1 / -1; color: #b3b7bf; font-size: 14px }
 
 /* 등장: 화면에 들어올 때 한 번만, 짧게 */
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease), transform .8s var(--ease) }
@@ -197,17 +197,17 @@ h2 { font-size: clamp(30px, 3.200vw, 50px); line-height: 1.200; font-weight: 700
   .actions .btn { flex: 1 1 150px }
   .stage { margin-top: 48px }
   /* 좁은 화면에서는 캡처의 왼쪽 위를 크게 잘라 보여 준다 */
-  .hero-shot { aspect-ratio: 640 / 470; border-radius: 16px 16px 0 0; transform: none; -webkit-mask-image: linear-gradient(#000 88%, transparent); mask-image: linear-gradient(#000 88%, transparent) }
-  .hero-shot img { width: calc(100% * 1920 / 640); max-width: none; margin: calc(-100% * 150 / 640) 0 0 calc(-100% * 142 / 640) }
+  .hero-shot { aspect-ratio: 700 / 500; border-radius: 16px 16px 0 0; transform: none; -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent) }
+  .hero-shot img { width: calc(100% * 1920 / 700); max-width: none; margin: calc(-100% * 150 / 700) 0 0 calc(-100% * 142 / 700) }
   .panels { aspect-ratio: 4 / 3; border-radius: 16px 16px 0 0 }
   .panels img { width: calc(100% * 1920 / 900); margin: calc(-100% * 72 / 900) 0 0 calc(-100% * 16 / 900) }
-  .facts { margin-top: -14px; padding: 18px 6px 12px; border-radius: 18px }
+  .facts { margin-top: 4px; padding: 18px 6px 12px; border-radius: 18px }
   .facts dd { font-size: 32px } .facts small { font-size: 14px } .facts dt { font-size: 13px }
   .block { padding: 96px 18px 0 }
   .head { margin-bottom: 34px } .head p { font-size: 16px }
   .steps { grid-template-columns: 1fr }
   .viz { height: 160px } .viz-spark svg { height: 104px } .viz-spark .mark { top: calc(12px + 104px * 40 / 110 - 5px) }
-  .wide { width: 100%; margin-left: 0; transform: none } .shead { grid-template-columns: 1fr; gap: 22px; margin-bottom: 24px } .caption { min-height: 118px; padding-left: 16px }
+  .shead { margin-bottom: 24px } .caption { min-height: 112px; margin-top: 20px }
   .arch::before { left: 50%; right: auto; top: 10%; bottom: 10%; border-top: 0; border-left: 1px dashed rgb(255 255 255 / .2) }
   .close { margin-top: 96px; padding: 0 18px } .close > div { padding: 52px 18px; border-radius: 20px }
   .tabs { margin-top: 18px } .tabs button { height: 44px; padding: 0 14px }
@@ -219,7 +219,7 @@ h2 { font-size: clamp(30px, 3.200vw, 50px); line-height: 1.200; font-weight: 700
   .scene-text p { font-size: 15.500px }
   .arch { grid-template-columns: 1fr }
   .link { margin: 0 auto } .link .ic { transform: rotate(90deg) } .link::after { top: 6px; left: 46px; transform: none }
-  .note { align-items: flex-start; padding: 12px 16px 12px 12px; border-radius: 16px }
+  .note { align-items: flex-start; justify-content: flex-start } .note i { margin-top: 4px }
   .arch { gap: 14px } .block { padding-top: 96px }
   .foot { margin: 72px 18px 0; padding: 28px 0 44px; grid-template-columns: 1fr }
 }
