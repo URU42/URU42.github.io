@@ -31,11 +31,22 @@ function pick(tab, focus) {
   caption.classList.add('swap')
   setTimeout(() => { $('h3', caption).textContent = title; $('p', caption).textContent = text; caption.classList.remove('swap') }, calm ? 0 : 200)
 }
+// 탭은 스크롤 위치가 정한다. 누르면 그 탭 구간으로 스크롤해서 같은 길로 바뀐다.
+const track = $('.track'), pin = $('.pin')
+const pinTop = () => parseFloat(getComputedStyle(pin).top)
+let shown = 0
+const room = () => track.offsetHeight - pin.offsetHeight
+const goTab = i => scrollTo(0, track.getBoundingClientRect().top + scrollY - pinTop() + (i + .5) / tabs.length * room())
+function syncTab() {
+  const p = Math.min(.999, Math.max(0, (pinTop() - track.getBoundingClientRect().top) / room()))
+  const i = Math.floor(p * tabs.length)
+  if (i !== shown) { shown = i; pick(tabs[i], tabs.includes(document.activeElement)) }
+}
 tabs.forEach((t, i) => {
-  t.addEventListener('click', () => pick(t))
+  t.addEventListener('click', () => goTab(i))
   t.addEventListener('keydown', e => {
     const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]
-    if (d) { e.preventDefault(); pick(tabs[(i + d + tabs.length) % tabs.length], true) }
+    if (d) { e.preventDefault(); const n = (i + d + tabs.length) % tabs.length; tabs[n].focus(); goTab(n) }
   })
 })
 
@@ -45,6 +56,7 @@ let queued = false
 function frame() {
   queued = false
   bar.classList.toggle('scrolled', scrollY > 24)
+  syncTab()
   if (calm) return
   const vh = innerHeight, r = shot.getBoundingClientRect()
   shot.style.setProperty('--tilt', Math.min(1, Math.max(0, (r.top - vh * .12) / (vh * .7))).toFixed(3))
