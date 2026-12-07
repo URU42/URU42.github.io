@@ -61,7 +61,7 @@ ol, ul { list-style: none }
 @keyframes float-in { from { opacity: 0; transform: translate(-50%, 36px) scale(.985) } }
 /* 스크롤 연출(site.js 가 html 에 .motion 을 붙였을 때만): 첫 화면을 붙여 두고, 스크롤한 만큼
    글자는 위로 사라지고(--t) 대시보드 창은 올라오며 선명해지고(--e, --rise) 수치 카드가 나타난다(--f). */
-.motion .hero { height: 420vh }
+.motion .hero { height: 540vh }
 .motion .hero-copy { position: sticky; top: 0; height: 100svh; min-height: 0 }
 .motion .hero h1, .motion .lead, .motion .actions { transform: translateY(calc(var(--t, 0) * -150px)); opacity: calc(1 - var(--t, 0)) }
 .motion .hero-copy.past .actions { visibility: hidden }
