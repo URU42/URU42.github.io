@@ -108,6 +108,9 @@ function loadHeroLive() {
 }
 addEventListener('load', () => setTimeout(loadHeroLive, 500))
 
+// 첫 화면의 아래 화살표: 대시보드가 다 올라와 제목이 보이는 지점으로 내려간다. 움직임 줄이기에서는 다음 구간으로.
+$('.scroll-cue').addEventListener('click', () => calm ? $('#flow').scrollIntoView() : scrollTo(0, (hero.offsetHeight - innerHeight) * .6))
+
 // 구간마다 보이는 정도(--v)를 정하고, 메뉴에 지금 구간을 표시한다. 흐름 구간은 카드를 왼쪽에서 한 장씩(--c) 채운다.
 const links = $$('.island a'), cards = $$('.steps .card')
 const arch = $('.arch'), parts = [...arch.children, $('#stack .note')] // Frontend, 연결, Backend, 연결, AI, 안내
