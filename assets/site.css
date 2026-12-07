@@ -53,7 +53,7 @@ ol, ul { list-style: none }
 /* 첫 화면 */
 /* 첫 화면은 글자만 화면 가득. 대시보드는 스크롤해야 나온다 */
 .hero { padding: 0 28px; text-align: center }
-.hero-copy { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 96px 0 72px }
+.hero-copy { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 84px 0 }
 .hero h1 { font-size: clamp(32px, 5.400vw, 96px); line-height: 1.140; font-weight: 650; letter-spacing: -.035em; text-wrap: balance; color: #f6f7f9 }
 .hero h1 em { font-style: normal; color: #5b92f8 }
 .lead { max-width: 700px; margin: 34px auto 0; color: #cdd0d6; font-size: clamp(16px, 1.250vw, 22px); line-height: 1.700; text-wrap: pretty }
@@ -199,7 +199,7 @@ h2 { font-size: clamp(30px, 3.200vw, 50px); line-height: 1.200; font-weight: 700
   .top > .team { height: 30px }
   .brand { font-size: 19px } .brand img { width: 41px; height: 26px }
   .btn { min-height: 44px }
-  .hero { padding: 0 18px } .hero-copy { padding: 84px 0 56px }
+  .hero { padding: 0 18px } .hero-copy { padding: 72px 0 }
   .lead { margin-top: 18px }
   .actions { margin-top: 28px; flex-wrap: wrap }
   .actions .btn { flex: 1 1 140px; padding: 0 14px; font-size: 16px }
