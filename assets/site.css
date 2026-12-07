@@ -233,7 +233,10 @@ h2 { font-size: clamp(30px, 3.200vw, 50px); line-height: 1.200; font-weight: 700
   .motion .act.live { pointer-events: auto }
   .motion .atrack { height: var(--len, 280vh) }
   .motion .apin { position: sticky; top: 0; height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-top: 72px; opacity: var(--v, 0) }
-  .motion #flow { --len: 640vh } .motion #screens { --len: 580vh }
+  .motion #flow { --len: 640vh } .motion #screens { --len: 580vh } .motion #stack { --len: 560vh }
+  /* 시스템 구성: Frontend → 연결 → Backend → 연결 → AI → 안내 순서로 왼쪽에서 하나씩(--c), 연결선은 진행한 만큼(--line) */
+  .motion .arch > *, .motion #stack .note.reveal { opacity: var(--c, 0); transform: translateX(calc((1 - var(--c, 0)) * -70px)); transition: none }
+  .motion .arch::before { transform: scaleX(var(--line, 0)); transform-origin: 0 50% }
   .motion .close { --len: 200vh; margin: -100svh auto 0 }
   .motion .apin .panels { max-height: max(260px, 100svh - 370px) }
   .motion .apin .scene-img { max-height: calc(100svh - 320px) }
