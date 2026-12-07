@@ -33,7 +33,7 @@ ol, ul { list-style: none }
 .top > * { pointer-events: auto }
 .top::before { content: ''; position: absolute; inset: 0; z-index: -1; border-bottom: 1px solid rgb(255 255 255 / .07); background: var(--bg); opacity: 0; transition: opacity .3s; pointer-events: none }
 .top.scrolled::before { opacity: 1 }
-.top > .btn { justify-self: end }
+.top > .team { justify-self: end; width: auto; height: 46px }
 .brand { display: inline-flex; align-items: center; gap: 9px; font-size: 21px; font-weight: 600; letter-spacing: -.035em; justify-self: start; color: #f4f5f7 }
 .brand img { width: 47px; height: 30px }
 .island { display: flex; align-items: center; gap: 2px; height: 48px; padding: 0 6px; border: 1px solid var(--line); border-radius: 999px; background: rgb(40 40 44 / .55); -webkit-backdrop-filter: var(--blur); backdrop-filter: var(--blur); box-shadow: inset 0 1px 0 rgb(255 255 255 / .13), 0 10px 32px -12px rgb(0 0 0 / .6) }
@@ -49,8 +49,6 @@ ol, ul { list-style: none }
 .btn.primary:hover { background: var(--accent-hi) }
 .btn.primary .ic { transition: transform .25s var(--ease) }
 .btn.primary:hover .ic { transform: translateX(3px) }
-.btn.small { height: 38px; padding: 0 16px; font-size: 14px }
-.btn.small:hover .ic { transform: none }
 
 /* 첫 화면 */
 .hero { padding: 112px 28px 0; text-align: center }
@@ -192,8 +190,9 @@ h2 { font-size: clamp(30px, 3.200vw, 50px); line-height: 1.200; font-weight: 700
   html { scroll-padding-top: 72px }
   .top { height: 64px; padding: 10px 16px; grid-template-columns: 1fr auto }
   .island { display: none }
+  .top > .team { height: 40px }
   .brand { font-size: 19px } .brand img { width: 41px; height: 26px }
-  .btn { min-height: 44px } .btn.small { height: 44px }
+  .btn { min-height: 44px }
   .hero { padding: 116px 18px 0 }
   .lead { margin-top: 18px }
   .actions { margin-top: 28px; flex-wrap: wrap }
