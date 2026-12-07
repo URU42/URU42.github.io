@@ -58,13 +58,24 @@ ol, ul { list-style: none }
 .hero-bg { position: absolute; z-index: -1; left: 50%; top: 0; width: min(var(--w), 100vw - 56px); height: 620px; transform: translateX(-50%); overflow: hidden; border: 1px solid rgb(255 255 255 / .16); border-bottom: 0; border-radius: var(--r) var(--r) 0 0; background: var(--bg); box-shadow: inset 0 1px 0 rgb(255 255 255 / .12), 0 -30px 90px -20px rgb(0 0 0 / .95); -webkit-mask-image: linear-gradient(#000 190px, transparent 430px); mask-image: linear-gradient(#000 190px, transparent 430px); animation: float-in 1.200s var(--ease) .1s backwards }
 .hero-bg img { width: calc(100% * 1920 / 1548); max-width: none; margin: calc(-100% * 72 / 1548) 0 0 calc(-100% * 16 / 1548); filter: blur(2.500px); opacity: .62 }
 .hero-bg::after { content: ''; position: absolute; inset: 0; background: radial-gradient(46% 190px at 50% 100px, rgb(28 28 30 / .92), rgb(28 28 30 / .6) 62%, rgb(28 28 30 / .25)) }
+/* 실제 대시보드 화면(표본 데이터). 넓은 화면에서 site.js 가 불러와 캡처 자리에 올린다. 1548px 폭으로 그린 뒤 틀 폭에 맞춰 줄인다 */
+.hero-live { position: absolute; left: 0; top: 0; width: 1548px; border: 0; background: var(--bg); transform-origin: 0 0; transform: scale(var(--k, 1)); filter: blur(2.500px); opacity: 0; pointer-events: none; transition: opacity .8s var(--ease) }
+.hero-bg.live .hero-live { opacity: .62 }
+.hero-bg.live img { visibility: hidden }
+.hero-bg::after { pointer-events: none }
+.hero-live-note { display: none }
+.hero-copy.has-live .hero-live-note { display: inline }
 @keyframes float-in { from { opacity: 0; transform: translate(-50%, 36px) scale(.985) } }
 /* 스크롤 연출(site.js 가 html 에 .motion 을 붙였을 때만): 첫 화면을 붙여 두고, 스크롤한 만큼
    글자는 위로 사라지고(--t) 대시보드 창은 올라오며 선명해지고(--e, --rise) 수치 카드가 나타난다(--f). */
 .motion .hero { height: 590vh }
 .motion .hero-copy { position: sticky; top: 0; height: 100svh; min-height: 0 }
 .motion .hero h1, .motion .lead, .motion .actions { transform: translateY(calc(var(--t, 0) * -150px)); opacity: calc(1 - var(--t, 0)) }
-.motion .hero-copy.past .actions { visibility: hidden }
+.motion .hero-copy.past :is(h1, .lead, .actions) { visibility: hidden }
+.motion .hero-bg.live .hero-live { filter: blur(calc((1 - var(--e, 0)) * 2.500px)); opacity: calc(.62 + var(--e, 0) * .38); transition: none }
+/* 대시보드가 다 올라와 선명해지면 눌러 볼 수 있게 앞으로 올린다 */
+.motion .hero-copy.sharp .hero-bg { z-index: 0 }
+.motion .hero-copy.sharp .hero-live { pointer-events: auto }
 /* 대시보드가 올라와 선명해지면 그 위에 제목과 설명이 나타난다(--d) */
 .hero-head { display: none }
 .motion .hero-head { display: block; position: absolute; z-index: 1; left: 50%; top: 112px; width: min(var(--w), 100vw - 56px); transform: translate(-50%, calc((1 - var(--d, 0)) * 18px)); opacity: calc(var(--d, 0) * var(--o, 1)); text-align: left; pointer-events: none }

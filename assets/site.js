@@ -79,7 +79,20 @@ function syncHero() {
   for (const [k, v] of [['--t', t], ['--e', e], ['--f', f], ['--o', o], ['--d', d]]) copy.style.setProperty(k, v.toFixed(3))
   copy.style.setProperty('--rise', (e * lift).toFixed(1))
   copy.classList.toggle('past', t >= 1)
+  copy.classList.toggle('sharp', e >= 1 && o > .5)
 }
+
+// 첫 화면의 대시보드: 넓은 화면에서는 캡처 대신 제품의 실제 대시보드 화면(assets/dashboard-demo, 표본 데이터)을 틀 안에 띄운다.
+// 좁은 화면에서는 캡처가 그대로 남는다.
+const heroLive = $('.hero-live')
+function fitHeroLive() { const k = heroBg.clientWidth / 1548; heroLive.style.setProperty('--k', k.toFixed(4)); heroLive.style.height = Math.ceil(heroBg.clientHeight / k) + 'px' }
+function loadHeroLive() {
+  if (!wide.matches || heroLive.hasAttribute('src')) return
+  heroLive.addEventListener('load', () => setTimeout(() => { heroBg.classList.add('live'); copy.classList.add('has-live') }, 900), { once: true })
+  fitHeroLive()
+  heroLive.src = 'assets/dashboard-demo/'
+}
+addEventListener('load', () => setTimeout(loadHeroLive, 500))
 
 // 구간마다 보이는 정도(--v)를 정하고, 메뉴에 지금 구간을 표시한다. 흐름 구간은 카드를 왼쪽에서 한 장씩(--c) 채운다.
 const links = $$('.island a'), cards = $$('.steps .card')
@@ -147,6 +160,6 @@ function frame() {
   scene.style.setProperty('--zoom', clamp01((vh - s.top) / (vh + s.height)).toFixed(3))
 }
 addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(frame) } }, { passive: true })
-addEventListener('resize', () => { if (!calm) measureHero(); frame() })
+addEventListener('resize', () => { if (!calm) measureHero(); fitHeroLive(); frame() })
 if (!calm) measureHero()
 frame()
