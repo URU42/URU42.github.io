@@ -53,16 +53,16 @@ ol, ul { list-style: none }
 .btn.small:hover .ic { transform: none }
 
 /* 첫 화면 */
-.hero { padding: 132px 28px 0; text-align: center }
+.hero { padding: 120px 28px 0; text-align: center }
 .hero h1 { font-size: clamp(31px, 4.800vw, 72px); line-height: 1.140; font-weight: 700; letter-spacing: -.035em; text-wrap: balance; color: #f6f7f9 }
 .hero h1 em { font-style: normal; color: #5b92f8 }
 .lead { max-width: 620px; margin: 26px auto 0; color: #c3c6cd; font-size: clamp(16px, 1.150vw, 19px); line-height: 1.700; text-wrap: pretty }
 .actions { display: flex; justify-content: center; gap: 12px; margin-top: 36px }
-.stage { position: relative; max-width: 1616px; margin: 56px auto 0; perspective: 2200px }
-.frame { position: relative; overflow: hidden; border: 1px solid rgb(255 255 255 / .14); border-radius: var(--r); background: var(--bg); box-shadow: 0 0 0 12px #121214, 0 0 0 13px rgb(255 255 255 / .07), 0 50px 90px -30px rgb(0 0 0 / .9) }
+.stage { position: relative; max-width: 1548px; margin: 52px auto 0; perspective: 2200px }
+.frame { position: relative; overflow: hidden; border: 1px solid rgb(255 255 255 / .14); border-radius: var(--r); background: var(--bg); box-shadow: 0 0 0 8px #121214, 0 0 0 9px rgb(255 255 255 / .06), 0 50px 90px -30px rgb(0 0 0 / .9) }
 .frame::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 1px 0 rgb(255 255 255 / .12); pointer-events: none }
 .frame img { width: 100% }
-.hero-shot { transform-origin: 50% 0; transform: rotateX(calc(var(--tilt, 0) * 6deg)) scale(calc(1 - var(--tilt, 0) * .025)); will-change: transform }
+.hero-shot { aspect-ratio: 1548 / 1002; transform-origin: 50% 0; transform: scale(calc(1 - var(--tilt, 0) * .03)); will-change: transform }
 .facts { position: relative; z-index: 2; display: grid; grid-template-columns: repeat(3, 1fr); width: min(760px, 100%); margin: 28px auto 0; padding: 22px 12px 14px; border: 1px solid var(--line); border-radius: 24px; background: var(--glass); box-shadow: var(--hi), 0 14px 30px -22px rgb(0 0 0 / .7) }
 .facts div + div { border-left: 1px solid var(--line) }
 .facts dt { color: var(--ink-3); font-size: 14px; font-weight: 500 }
@@ -73,8 +73,8 @@ ol, ul { list-style: none }
 /* 구간 공통 */
 .block { max-width: calc(var(--w) + 56px); margin: 0 auto; padding: 124px 28px 0 }
 .head { max-width: 640px; margin: 0 auto 44px; text-align: center }
-h2 { font-size: clamp(30px, 3vw, 44px); line-height: 1.200; font-weight: 700; letter-spacing: -.03em; color: #f6f7f9 }
-.head p { margin-top: 16px; color: var(--ink-2); font-size: 17.500px; text-wrap: pretty }
+h2 { font-size: clamp(30px, 3.200vw, 50px); line-height: 1.200; font-weight: 700; letter-spacing: -.03em; color: #f6f7f9 }
+.head p { margin-top: 16px; color: #c4c7ce; font-size: 17.500px; text-wrap: pretty }
 .card { border: 1px solid var(--line); border-radius: var(--r); background: var(--glass); box-shadow: var(--hi), 0 14px 30px -22px rgb(0 0 0 / .7) }
 
 /* 흐름 */
@@ -84,7 +84,7 @@ h2 { font-size: clamp(30px, 3vw, 44px); line-height: 1.200; font-weight: 700; le
 .steps .card:not(:last-child)::after { content: ''; position: absolute; z-index: 2; top: 92px; right: -24px; width: 28px; height: 28px; border: 1px solid var(--line-2); border-radius: 50%; background: #2c2c2f url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d5d8de' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / 13px no-repeat; box-shadow: 0 4px 12px rgb(0 0 0 / .4) }
 .steps h3 { display: flex; align-items: center; gap: 9px; margin: 22px 10px 8px; font-size: 22px; font-weight: 650; letter-spacing: -.02em }
 .steps h3 .ic { color: var(--accent-ink) }
-.steps p { margin: 0 10px; color: var(--ink-2); font-size: 15.500px; line-height: 1.650 }
+.steps p { margin: 0 10px; color: #c4c7ce; font-size: 16px; line-height: 1.650 }
 .viz { position: relative; height: 184px; padding: 14px; border-radius: 13px; background: var(--well); overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: 8px; font-size: 13.500px }
 .viz-spark { padding: 12px 0 0; justify-content: flex-start }
 .viz-spark svg { width: 100%; height: 126px }
@@ -112,7 +112,7 @@ h2 { font-size: clamp(30px, 3vw, 44px); line-height: 1.200; font-weight: 700; le
 .ask .ic { width: 15px; height: 15px }
 
 /* 화면 소개 */
-.tabs { display: flex; width: fit-content; max-width: 100%; margin: 0 auto 22px; padding: 5px; gap: 2px; border: 1px solid var(--line); border-radius: 999px; background: rgb(40 40 44 / .55); box-shadow: inset 0 1px 0 rgb(255 255 255 / .13); overflow-x: auto; scrollbar-width: none }
+.tabs { display: flex; width: fit-content; max-width: 100%; margin: 0 auto 30px; padding: 5px; gap: 2px; border: 1px solid var(--line); border-radius: 999px; background: rgb(40 40 44 / .55); box-shadow: inset 0 1px 0 rgb(255 255 255 / .13); overflow-x: auto; scrollbar-width: none }
 .tabs button { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 18px; border: 0; border-radius: 999px; background: none; color: var(--ink-2); font: 500 15px/1 inherit; font-family: inherit; white-space: nowrap; cursor: pointer; transition: background .2s, color .2s }
 .tabs button:hover { color: #fff; background: rgb(255 255 255 / .07) }
 .tabs button[aria-selected=true] { background: rgb(255 255 255 / .13); color: #fff; font-weight: 600; box-shadow: inset 0 1px 0 rgb(255 255 255 / .10) }
@@ -120,14 +120,14 @@ h2 { font-size: clamp(30px, 3vw, 44px); line-height: 1.200; font-weight: 700; le
 .viewer { width: min(1548px, 100vw - 80px); margin-left: 50%; transform: translateX(-50%) }
 .viewer.reveal { transform: translate(-50%, 18px) } .viewer.reveal.in { transform: translateX(-50%) }
 .panels { aspect-ratio: 1548 / 1002 }
-.panels img { width: calc(100% * 1920 / 1548); max-width: none; margin: calc(-100% * 72 / 1548) 0 0 calc(-100% * 16 / 1548) }
+.hero-shot img, .panels img { width: calc(100% * 1920 / 1548); max-width: none; margin: calc(-100% * 72 / 1548) 0 0 calc(-100% * 16 / 1548) }
 .panels figure { position: absolute; inset: 0; opacity: 0; transform: scale(1.012); transition: opacity .45s var(--ease), transform .6s var(--ease); display: block }
 .panels figure[hidden] { display: block; visibility: hidden; transition: opacity .45s var(--ease), transform .6s var(--ease), visibility 0s .45s }
 .panels figure.on { opacity: 1; transform: none }
-.caption { max-width: 720px; min-height: 66px; margin: 0 auto 40px; text-align: center; transition: opacity .25s }
+.caption { max-width: 720px; min-height: 80px; margin: 0 auto 40px; text-align: center; transition: opacity .25s }
 .caption.swap { opacity: 0 }
-.caption h3 { font-size: 19px; font-weight: 650; letter-spacing: -.02em }
-.caption p { margin-top: 6px; color: var(--ink-2); font-size: 15.500px; text-wrap: pretty }
+.caption h3 { font-size: 26px; font-weight: 650; letter-spacing: -.02em }
+.caption p { margin-top: 8px; color: #c4c7ce; font-size: 16.500px; text-wrap: pretty }
 
 /* 3D: 캡처에서 장면 부분만 잘라 크게 보여 준다 */
 .scene { position: relative; overflow: hidden; border: 1px solid rgb(255 255 255 / .11); border-radius: 28px; background: var(--bg); box-shadow: inset 0 1px 0 rgb(255 255 255 / .10), 0 30px 60px -40px rgb(0 0 0 / .9) }
@@ -136,7 +136,7 @@ h2 { font-size: clamp(30px, 3vw, 44px); line-height: 1.200; font-weight: 700; le
 .scene::after { content: ''; position: absolute; inset: 0; background: radial-gradient(120% 100% at 50% 45%, transparent 55%, rgb(0 0 0 / .45)), linear-gradient(0deg, rgb(28 28 30 / .55), transparent 26%); pointer-events: none }
 .scene-text { position: absolute; z-index: 2; left: 36px; bottom: 36px; width: min(500px, 100% - 72px); padding: 26px 28px 28px; border: 1px solid rgb(255 255 255 / .10); border-radius: 22px; background: rgb(28 28 30 / .74); -webkit-backdrop-filter: blur(28px); backdrop-filter: blur(28px); box-shadow: inset 0 1px 0 rgb(255 255 255 / .12), var(--shadow) }
 .scene-text h2 { font-size: clamp(26px, 2.300vw, 34px) }
-.scene-text p { margin-top: 12px; color: #d6d9df; font-size: 16.500px }
+.scene-text p { margin-top: 12px; color: #d6d9df; font-size: 16.500px; line-height: 1.600 }
 .plants { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px }
 .plants li { height: 30px; padding: 0 12px; display: inline-flex; align-items: center; border: 1px solid rgb(255 255 255 / .10); border-radius: 999px; background: rgb(255 255 255 / .08); box-shadow: inset 0 1px 0 rgb(255 255 255 / .13); font-size: 13px; font-weight: 600; gap: 7px }
 .plants b { display: grid; place-items: center; min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px; background: rgb(255 93 93 / .18); color: #ff8f8f; font-size: 12px; font-weight: 600 }
@@ -146,14 +146,14 @@ h2 { font-size: clamp(30px, 3vw, 44px); line-height: 1.200; font-weight: 700; le
 .arch::before { content: ''; position: absolute; left: 20%; right: 20%; top: 50%; border-top: 1px solid rgb(255 255 255 / .2) }
 .arch > * { position: relative }
 .node { background: linear-gradient(180deg, #2a2a2d, #252527) }
-.node.hub { border-color: rgb(59 130 246 / .55); background: linear-gradient(180deg, #2b2e36, #26272b); box-shadow: inset 0 1px 0 rgb(141 180 255 / .28), 0 20px 44px -24px rgb(0 0 0 / .8) }
+.node.hub { border-color: rgb(59 130 246 / .55); background: linear-gradient(180deg, #262d3d, #232733); box-shadow: inset 0 1px 0 rgb(141 180 255 / .28), 0 20px 44px -24px rgb(0 0 0 / .8) }
 .node { height: 100%; padding: 28px 28px 30px }
 .node-ic { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: rgb(59 130 246 / .2); color: var(--accent-ink); box-shadow: inset 0 1px 0 rgb(255 255 255 / .08) }
 .node-ic .ic { width: 21px; height: 21px }
 .node h3 { margin-top: 22px; font-size: 23px; font-weight: 650; letter-spacing: -.02em }
 .node ul { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px }
-.node li { padding: 3px 10px; border: 1px solid var(--line-2); border-radius: 999px; color: var(--ink-2); font-size: 13px; font-weight: 500 }
-.node p { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--ink-2); font-size: 15.500px }
+.node li { padding: 3px 11px; border: 1px solid rgb(255 255 255 / .2); border-radius: 999px; color: var(--ink); font-size: 14px; font-weight: 500 }
+.node p { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); color: #c4c7ce; font-size: 16px }
 .link { display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--line-2); border-radius: 50%; background: #2c2c2f; color: var(--ink-2) }
 .link .ic { width: 16px; height: 16px }
 .link::after { content: attr(data-via); position: absolute; top: -30px; left: 50%; transform: translateX(-50%); padding: 2px 8px; border-radius: 999px; background: var(--bg); color: var(--ink-2); font-size: 13px; font-weight: 500; white-space: nowrap }
@@ -166,11 +166,9 @@ h2 { font-size: clamp(30px, 3vw, 44px); line-height: 1.200; font-weight: 700; le
 .close img { width: 75px; height: 48px; margin: 0 auto 22px }
 .close h2 { font-size: clamp(30px, 3.400vw, 52px) }
 .close .btn { height: 54px; padding: 0 28px }
-.close .peek { width: 100%; margin: 56px auto 0; height: 330px; overflow: hidden; border: 1px solid rgb(255 255 255 / .11); border-bottom: 0; border-radius: 20px 20px 0 0; -webkit-mask-image: linear-gradient(#000 35%, transparent 96%); mask-image: linear-gradient(#000 35%, transparent 96%) }
-.close .peek img { width: calc(100% * 1920 / 1548); max-width: none; height: auto; margin: calc(-100% * 72 / 1548) 0 0 calc(-100% * 16 / 1548) }
-.close p { margin: 14px auto 30px; max-width: 520px; color: var(--ink-2); font-size: 17px }
-.foot { max-width: var(--w); margin: 0 auto; padding: 36px 0 56px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px 24px; color: var(--ink-2); font-size: 14.500px }
-.foot .dim { grid-column: 1 / -1; color: #a9adb5; font-size: 13.500px }
+.close p { margin: 14px auto 32px; max-width: 520px; color: var(--ink-2); font-size: 17px }
+.foot { max-width: var(--w); margin: 104px auto 0; padding: 36px 0 56px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 10px 24px; color: var(--ink-2); font-size: 14.500px }
+.foot .dim { grid-column: 1 / -1; color: #a9adb5; font-size: 14px }
 
 /* 등장: 화면에 들어올 때 한 번만, 짧게 */
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s var(--ease), transform .8s var(--ease) }
@@ -206,7 +204,7 @@ h2 { font-size: clamp(30px, 3vw, 44px); line-height: 1.200; font-weight: 700; le
   .panels { aspect-ratio: 4 / 3; border-radius: 16px }
   .panels img { width: calc(100% * 1920 / 900); margin: calc(-100% * 72 / 900) 0 0 calc(-100% * 16 / 900) }
   .panels img { -webkit-mask-image: linear-gradient(90deg, #000 72%, transparent); mask-image: linear-gradient(90deg, #000 72%, transparent) }
-  .facts { margin-top: 16px; padding: 18px 6px 12px; border-radius: 18px }
+  .facts { margin-top: 26px; padding: 18px 6px 12px; border-radius: 18px }
   .facts dd { font-size: 32px } .facts small { font-size: 14px } .facts dt { font-size: 13px }
   .block { padding: 96px 18px 0 }
   .head { margin-bottom: 34px } .head p { font-size: 16px }
@@ -214,7 +212,7 @@ h2 { font-size: clamp(30px, 3vw, 44px); line-height: 1.200; font-weight: 700; le
   .viz { height: 160px } .viz-spark svg { height: 104px } .viz-spark .mark { top: calc(12px + 104px * 40 / 110 - 5px) }
   .viewer { width: 100% } .caption { min-height: 104px; margin-bottom: 18px }
   .arch::before { left: 50%; right: auto; top: 10%; bottom: 10%; border-top: 0; border-left: 1px dashed rgb(255 255 255 / .2) }
-  .close { margin-top: 96px; padding: 0 18px } .close > div { padding: 0 } .close .peek { height: 130px; margin-top: 36px }
+  .close { margin-top: 96px; padding: 0 18px } .close > div { padding: 0 }
   .tabs { margin-bottom: 18px } .tabs button { height: 44px; padding: 0 14px }
   .scene { border-radius: 18px }
   .scene-img { aspect-ratio: 3 / 4 }
@@ -226,7 +224,7 @@ h2 { font-size: clamp(30px, 3vw, 44px); line-height: 1.200; font-weight: 700; le
   .link { margin: 0 auto } .link .ic { transform: rotate(90deg) } .link::after { top: 6px; left: 46px; transform: none }
   .note { align-items: flex-start; padding: 12px 16px 12px 12px; border-radius: 16px }
   .arch { gap: 14px } .block { padding-top: 96px }
-  .foot { margin: 0 18px; padding: 28px 0 44px; grid-template-columns: 1fr }
+  .foot { margin: 72px 18px 0; padding: 28px 0 44px; grid-template-columns: 1fr }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto }

@@ -104,21 +104,17 @@
         <h2>실제 화면</h2>
       </div>
       <div class="tabs reveal" role="tablist" aria-label="화면 고르기">
-        <button role="tab" id="t-dashboard" aria-controls="p-dashboard" aria-selected="true"><svg class="ic"><use href="#i-grid" /></svg>대시보드</button>
-        <button role="tab" id="t-alarms" aria-controls="p-alarms" aria-selected="false" tabindex="-1"><svg class="ic"><use href="#i-alert" /></svg>알람 목록</button>
+        <button role="tab" id="t-alarms" aria-controls="p-alarms" aria-selected="true"><svg class="ic"><use href="#i-alert" /></svg>알람 목록</button>
         <button role="tab" id="t-equipment" aria-controls="p-equipment" aria-selected="false" tabindex="-1"><svg class="ic"><use href="#i-building" /></svg>설비 현황</button>
         <button role="tab" id="t-trend" aria-controls="p-trend" aria-selected="false" tabindex="-1"><svg class="ic"><use href="#i-chart" /></svg>트렌드</button>
       </div>
       <div class="caption reveal" id="caption" aria-live="polite">
-        <h3>공정 흐름 위에서 보는 알람</h3>
-        <p>공장별 공정 흐름도에 알람이 난 설비와 영향 범위를 표시하고, 전체 설비 상태와 최근 7일 알람 현황을 함께 봅니다.</p>
+        <h3>우선순위 순으로 정리된 알람</h3>
+        <p>공장, 설비, 처리 상태로 걸러 봅니다. 줄마다 어떤 태그가 어떤 규칙에 걸렸는지 적혀 있습니다.</p>
       </div>
       <div class="viewer reveal">
         <div class="frame panels">
-          <figure role="tabpanel" id="p-dashboard" aria-labelledby="t-dashboard" class="on">
-            <img src="assets/screens/dashboard.jpg" width="1920" height="1080" loading="lazy" alt="대시보드 화면" />
-          </figure>
-          <figure role="tabpanel" id="p-alarms" aria-labelledby="t-alarms" hidden>
+          <figure role="tabpanel" id="p-alarms" aria-labelledby="t-alarms" class="on">
             <img src="assets/screens/alarms.jpg" width="1920" height="1080" loading="lazy" alt="알람 목록 화면" />
           </figure>
           <figure role="tabpanel" id="p-equipment" aria-labelledby="t-equipment" hidden>
@@ -179,7 +175,6 @@
         <h2>알람에서 보고서까지, 한 화면에서</h2>
         <p>감지, 확인, 분석, 보고가 한 제품 안에서 이어집니다.</p>
         <a class="btn primary" href="#screens">화면 다시 보기<svg class="ic"><use href="#i-arrow" /></svg></a>
-        <div class="peek" aria-hidden="true"><img src="assets/screens/alarms.jpg" width="1920" height="1080" loading="lazy" alt="" /></div>
       </div>
     </section>
   </main>
